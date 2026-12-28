@@ -1,52 +1,182 @@
 
-<section class="section" id="payment">
-  <h2>Secure M-Pesa Payments</h2>
-  <p>Pay through M-Pesa before delivery. Contact us to confirm the total amount and payment details before sending money.</p>
-  <a class="order" href="https://wa.me/254793279289?text=Hello%20PLUG%20WENU%2C%20please%20send%20me%20M-Pesa%20payment%20instructions.">
-    Get M-Pesa Payment Instructions
-  </a>
-</section>
+<section class="section" id="admin">
+  <h2>PLUG WENU Admin Dashboard</h2>
+  <p>Add and manage your product listings.</p>
 
-<section class="section" id="how-it-works">
-  <h2>How PLUG WENU Works</h2>
-  <div class="steps">
-    <div class="step">
-      <h3>1. Choose</h3>
-      <p>Browse available electronics and household products.</p>
-    </div>
-    <div class="step">
-      <h3>2. Order</h3>
-      <p>Contact us on WhatsApp to confirm the item and price.</p>
-    </div>
-    <div class="step">
-      <h3>3. Pay</h3>
-      <p>Receive payment instructions and pay through M-Pesa.</p>
-    </div>
-    <div class="step">
-      <h3>4. Delivery</h3>
-      <p>We arrange delivery after payment confirmation.</p>
-    </div>
-  </div>
+  <form id="productForm">
+    <input id="pName" placeholder="Product name" required>
+    <input id="pPrice" type="number" placeholder="Price in KSh" min="1" required>
+    <input id="pImage" type="url" placeholder="Product photo URL" required>
+
+    <select id="pCategory" required>
+      <option value="">Choose category</option>
+      <option>Smartphones</option>
+      <option>Laptops</option>
+      <option>Televisions</option>
+      <option>Headphones & Speakers</option>
+      <option>Fridges & Freezers</option>
+      <option>Kitchen Appliances</option>
+      <option>Household Items & Furniture</option>
+      <option>Gaming & Accessories</option>
+      <option>Other</option>
+    </select>
+
+    <select id="pCondition">
+      <option>Brand New</option>
+      <option>Second-hand</option>
+    </select>
+
+    <button type="submit" class="order">Add Product</button>
+  </form>
+
+  <h3>Your Added Products</h3>
+  <div id="adminProducts"></div>
 </section>
 
 <style>
-.steps {
+#productForm {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
-  gap: 15px;
-  margin-top: 20px;
+  gap: 12px;
+  max-width: 500px;
+  margin: 20px auto;
 }
-.step {
-  background: #101d35;
+#productForm input,
+#productForm select {
+  padding: 13px;
+  border-radius: 8px;
   border: 1px solid #c69b43;
-  border-radius: 12px;
-  padding: 18px;
+  font-size: 16px;
 }
-.step h3 {
-  color: #e0b653;
+.admin-item {
+  background: #101d35;
+  padding: 14px;
+  border-radius: 10px;
+  margin: 12px 0;
+  color: white;
 }
-.step p {
-  color: #ffffff;
-  line-height: 1.6;
+.admin-item button {
+  background: #b52c2c;
+  color: white;
+  padding: 9px 15px;
+  border: 0;
+  border-radius: 6px;
 }
 </style>
+
+<script>
+(function () {
+  const form = document.getElementById("productForm");
+  const list = document.getElementById("adminProducts");
+  const grid = document.getElementById("productGrid");
+
+  if (!form || !list) return;
+
+  let products = JSON.parse(
+    localStorage.getItem("plugWenuProducts") || "[]"
+  );
+
+  function saveProducts() {
+    localStorage.setItem(
+      "plugWenuProducts",
+      JSON.stringify(products)
+    );
+  }
+
+  function showProducts() {
+    list.innerHTML = "";
+
+    products.forEach((product, index) => {
+      const item = document.createElement("div");
+      item.className = "admin-item";
+
+      const name = document.createElement("h3");
+      name.textContent = product.name;
+
+      const details = document.createElement("p");
+      details.textContent =
+        product.category + " | " + product.condition +
+        " | KSh " + product.price;
+
+      const remove = document.createElement("button");
+      remove.textContent = "Delete Product";
+      remove.type = "button";
+
+      remove.addEventListener("click", () => {
+        products.splice(index, 1);
+        saveProducts();
+        showProducts();
+        renderCustomerProducts();
+      });
+
+      item.append(name, details, remove);
+      list.appendChild(item);
+    });
+  }
+
+  function renderCustomerProducts() {
+    if (!grid) return;
+
+    grid.querySelectorAll(".added-product").forEach(
+      item => item.remove()
+    );
+
+    products.forEach(product => {
+      const card = document.createElement("div");
+      card.className = "card added-product";
+
+      const img = document.createElement("img");
+      img.src = product.image;
+      img.alt = product.name;
+
+      const info = document.createElement("div");
+      info.className = "card-info";
+
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = product.condition;
+
+      const name = document.createElement("h3");
+      name.textContent = product.name;
+
+      const price = document.createElement("p");
+      price.textContent = "KSh " + product.price;
+
+      const category = document.createElement("p");
+      category.textContent = product.category;
+
+      const order = document.createElement("a");
+      order.className = "order";
+      order.href =
+        "https://wa.me/254793279289?text=" +
+        encodeURIComponent("Hello PLUG WENU, I want to order " + product.name);
+      order.textContent = "Order on WhatsApp";
+
+      info.append(tag, name, price, category, order);
+      card.append(img, info);
+      grid.appendChild(card);
+    });
+  }
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+
+    products.push({
+      name: document.getElementById("pName").value.trim(),
+      price: document.getElementById("pPrice").value,
+      image: document.getElementById("pImage").value.trim(),
+      category: document.getElementById("pCategory").value,
+      condition: document.getElementById("pCondition").value
+    });
+
+    saveProducts();
+    showProducts();
+    renderCustomerProducts();
+    form.reset();
+
+    alert("Product added successfully!");
+  });
+
+  showProducts();
+  renderCustomerProducts();
+})();
+</script>
