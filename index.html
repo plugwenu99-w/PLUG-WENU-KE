@@ -1,78 +1,142 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PLUG WENU | Online Marketplace Kenya</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f4f6fa;color:#172033}
-header{background:#07152e;color:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.logo{font-size:28px;font-weight:900;color:#ffc629}
-.logo span{color:white}
-nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
-.hero{background:linear-gradient(135deg,#061329,#174b83);color:white;text-align:center;padding:55px 15px}
-.hero h1{font-size:36px;margin-bottom:15px}
-.hero strong{color:#ffc629}
-.hero p{line-height:1.8}
-.btn{display:inline-block;background:#ffc629;color:#07152e;padding:13px 22px;border-radius:7px;text-decoration:none;font-weight:bold;margin:15px 5px}
-section{padding:35px 5%}
-h2{text-align:center;color:#102c55;margin-bottom:25px}
-.search{display:block;width:100%;max-width:550px;margin:0 auto 20px;padding:14px;border:1px solid #ccd3df;border-radius:8px;font-size:16px}
-.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:25px}
-.filters button{background:#102c55;color:white;border:0;padding:10px 13px;border-radius:5px}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-.card{background:white;border-radius:10px;overflow:hidden;box-shadow:0 3px 12px #00000012}
-.card img{width:100%;height:180px;object-fit:cover;background:#e7edf5}
-.details{padding:15px}
-.card h3{color:#102c55;margin:8px 0}
-.card p{font-size:14px;color:#555;line-height:1.5;margin:8px 0}
-.tag{display:inline-block;background:#e8effc;color:#153c73;padding:5px 8px;border-radius:4px;font-size:12px}
-.price{font-weight:bold;color:#087b40;font-size:16px}
-.order{display:block;text-align:center;background:#159447;color:white;padding:11px;text-decoration:none;border-radius:5px;font-weight:bold;margin-top:12px}
-.info{background:#07152e;color:white;text-align:center;line-height:2}
-.info h2{color:#ffc629}
-.sell{text-align:center;background:white;line-height:2}
-footer{background:#030b19;color:white;text-align:center;padding:25px;line-height:1.8}
-#noResults{text-align:center;padding:25px;display:none}
-@media(max-width:600px){.hero h1{font-size:28px}header{justify-content:center;text-align:center}nav{text-align:center}}
-</style>
-</head>
-<body>
-<header>
-<div class="logo">PLUG <span>WENU</span></div>
-<nav>
-<a href="#home">Home</a>
-<a href="#products">Products</a>
-<a href="#sell">Sell with us</a>
-<a href="#contact">Contact</a>
-</nav>
-</header>
-
-<div class="hero" id="home">
-<h1>WELCOME TO <strong>PLUG WENU</strong></h1>
-<p>Your trusted online marketplace in Kenya.</p>
-<p>Electronics, phones and household items.</p>
-<p>Brand New & Quality Second-Hand Products.</p>
-<a class="btn" href="#products">SHOP NOW</a>
-<a class="btn" href="https://wa.me/254793279289">CONTACT US</a>
+<div class="card">
+  <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=700" alt="Smartphone">
+  <div class="card-info">
+    <span class="tag">New & Second-hand</span>
+    <h3>Smartphones</h3>
+    <p>Browse smartphones from trusted sellers.</p>
+    <a class="order" href="https://wa.me/254793279289?text=Hello%20PLUG%20WENU%2C%20I%20am%20interested%20in%20smartphones.">Order on WhatsApp</a>
+  </div>
 </div>
 
-<section id="products">
-<h2>EXPLORE OUR PRODUCTS</h2>
-<input class="search" id="search" placeholder="Search for products..." oninput="filterProducts()">
-
-<div class="filters">
-<button onclick="showCategory('All')">All</button>
-<button onclick="showCategory('Phones')">Phones</button>
-<button onclick="showCategory('Laptops')">Laptops</button>
-<button onclick="showCategory('TVs')">TVs</button>
-<button onclick="showCategory('Audio')">Audio</button>
-<button onclick="showCategory('Appliances')">Appliances</button>
-<button onclick="showCategory('Furniture')">Furniture</button>
-<button onclick="showCategory('Gaming')">Gaming</button>
-<button onclick="showCategory('Accessories')">Accessories</button>
+<div class="card">
+  <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=700" alt="Laptop">
+  <div class="card-info">
+    <span class="tag">New & Second-hand</span>
+    <h3>Laptops</h3>
+    <p>Find laptops for work, school and business.</p>
+    <a class="order" href="https://wa.me/254793279289?text=Hello%20PLUG%20WENU%2C%20I%20am%20interested%20in%20laptops.">Order on WhatsApp</a>
+  </div>
 </div>
 
-<div class="products" id="productGrid">
+<div class="card">
+  <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=700" alt="Television">
+  <div class="card-info">
+    <span class="tag">New & Second-hand</span>
+    <h3>Televisions</h3>
+    <p>Smart TVs and home entertainment.</p>
+    <a class="order" href="https://wa.me/254793279289?text=Hello%20PLUG%20WENU%2C%20I%20am%20interested%20in%20TVs.">Order on WhatsApp</a>
+  </div>
+</div>
+
+<div class="card">
+  <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700" alt="Headphones">
+  <div class="card-info">
+    <span class="tag">New & Second-hand</span>
+    <h3>Headphones & Speakers</h3>
+    <p>Audio accessories for music and entertainment.</p>
+    <a class="order" href="https://wa.me/254793279289?text=Hello%20PLUG%20WENU%2C%20I%20am%20interested%20in%20audio%20products.">Order on WhatsApp</a>
+  </div>
+</div>
+
+<div class="card">
+  <img src="https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=700" alt="Refrigerator">
+  <div class="card-info">
+    <span class="tag">New & Second-hand</span>
+    <h3>Fridges & Freezers</h3>
+    <p>Home cooling and storage appliances.</p>
+    <a class="order" href="https://wa.me/254793279289?text=Hello%20PLUG%20WENU%2C%20I%20am%20interested%20in%20fridges.">Order on WhatsApp</a>
+  </div>
+</div>
+
+<div class="card">
+  <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=700" alt="Kitchen appliances">
+  <div class="card-info">
+    <span class="tag">New & Second-hand</span>
+    <h3>Kitchen Appliances</h3>
+    <p>Useful appliances for your home.</p>
+    <a class="order" href="https://wa.me/254793279289?text=Hello%20PLUG%20WENU%2C%20I%20am%20interested%20in%20kitchen%20appliances.">Order on WhatsApp</a>
+  </div>
+</div>
+
+<div class="card">
+  <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=700" alt="Furniture">
+  <div class="card-info">
+    <span class="tag">New & Second-hand</span>
+    <h3>Household Items & Furniture</h3>
+    <p>Discover items to improve your home.</p>
+    <a class="order" href="https://wa.me/254793279289?text=Hello%20PLUG%20WENU%2C%20I%20am%20interested%20in%20household%20items.">Order on WhatsApp</a>
+  </div>
+</div>
+
+<div class="card">
+  <img src="https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=700" alt="Gaming">
+  <div class="card-info">
+    <span class="tag">New & Second-hand</span>
+    <h3>Gaming & Accessories</h3>
+    <p>Gaming equipment and accessories.</p>
+    <a class="order" href="https://wa.me/254793279289?text=Hello%20PLUG%20WENU%2C%20I%20am%20interested%20in%20gaming%20products.">Order on WhatsApp</a>
+  </div>
+</div>
+
+</div>
+</section>
+
+<section class="section" id="sell">
+  <h2>Have Something to Sell?</h2>
+  <p>Are you a seller with electronics or household items? Partner with PLUG WENU and reach more customers.</p>
+  <a class="order" href="https://wa.me/254793279289?text=Hello%20PLUG%20WENU%2C%20I%20want%20to%20sell%20my%20products.">Become a Seller</a>
+</section>
+
+<section class="section" id="contact">
+  <h2>Contact PLUG WENU</h2>
+  <p>Serving customers across Nairobi.</p>
+  <p>WhatsApp: 0793279289</p>
+  <p>Payment: M-Pesa before delivery.</p>
+  <p>Delivery arranged by PLUG WENU.</p>
+  <a class="order" href="https://wa.me/254793279289">Chat with us on WhatsApp</a>
+</section>
+
+<footer>
+  <p>© 2026 PLUG WENU. All rights reserved.</p>
+  <p>Your trusted online marketplace.</p>
+</footer>
+
+<script>
+const searchBox = document.getElementById("searchInput");
+const categoryButtons = document.querySelectorAll(".category-btn");
+const cards = document.querySelectorAll(".card");
+
+let selectedCategory = "all";
+
+function filterProducts() {
+  const search = searchBox ? searchBox.value.toLowerCase() : "";
+
+  cards.forEach(card => {
+    const text = card.innerText.toLowerCase();
+    const matchesSearch = text.includes(search);
+    const matchesCategory =
+      selectedCategory === "all" ||
+      text.includes(selectedCategory);
+
+    card.style.display =
+      matchesSearch && matchesCategory ? "" : "none";
+  });
+}
+
+if (searchBox) {
+  searchBox.addEventListener("input", filterProducts);
+}
+
+categoryButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    categoryButtons.forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+    selectedCategory = button.dataset.category || "all";
+    filterProducts();
+  });
+});
+</script>
+
+</body>
+</html>
