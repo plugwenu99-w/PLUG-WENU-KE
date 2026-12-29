@@ -30,12 +30,11 @@
       padding-bottom: 80px;
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(11, 11, 13, 0.9);
+      background: rgba(11, 11, 13, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
@@ -70,19 +69,13 @@
       font-weight: 700;
       font-size: 0.85rem;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.15s ease, background 0.15s ease;
     }
     .cart-btn:hover { background: var(--gold-dark); }
-    .cart-btn:active { transform: scale(0.97); }
 
-    /* Hero */
     .hero {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 24px 16px 12px;
+      padding: 20px 16px 10px;
     }
     .hero-card {
       background: linear-gradient(135deg, #1b1811 0%, #141418 60%, #1c1910 100%);
@@ -100,20 +93,10 @@
       border-radius: 999px;
       margin-bottom: 10px;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
     }
-    .hero h2 {
-      font-size: 1.5rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-    .hero p {
-      color: var(--muted);
-      font-size: 0.9rem;
-      max-width: 600px;
-    }
+    .hero h2 { font-size: 1.45rem; font-weight: 800; margin-bottom: 6px; }
+    .hero p { color: var(--muted); font-size: 0.9rem; max-width: 620px; }
 
-    /* Controls */
     .controls {
       max-width: 1200px;
       margin: 0 auto;
@@ -122,10 +105,7 @@
       flex-direction: column;
       gap: 10px;
     }
-    .search-row {
-      display: flex;
-      gap: 8px;
-    }
+    .search-row { display: flex; gap: 8px; }
     .search-input {
       flex: 1;
       background: var(--surface);
@@ -145,7 +125,6 @@
       border-radius: 12px;
       font-size: 0.85rem;
       outline: none;
-      cursor: pointer;
     }
     .chips {
       display: flex;
@@ -165,7 +144,6 @@
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
     .chip.active, .chip:hover {
       background: var(--gold);
@@ -173,7 +151,6 @@
       border-color: var(--gold);
     }
 
-    /* Product Grid */
     .grid {
       max-width: 1200px;
       margin: 12px auto 0;
@@ -182,12 +159,8 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
-    @media (min-width: 768px) {
-      .grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    }
-    @media (min-width: 1024px) {
-      .grid { grid-template-columns: repeat(4, 1fr); gap: 18px; }
-    }
+    @media (min-width: 768px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+    @media (min-width: 1024px) { .grid { grid-template-columns: repeat(4, 1fr); gap: 18px; } }
 
     .card {
       background: var(--surface);
@@ -199,34 +172,36 @@
       transition: border-color 0.2s ease, transform 0.2s ease;
     }
     .card:hover {
-      border-color: rgba(242, 201, 76, 0.5);
+      border-color: rgba(242, 201, 76, 0.55);
       transform: translateY(-2px);
     }
     .card-media {
       position: relative;
-      height: 150px;
-      background: radial-gradient(circle at top, #232018 0%, #141418 75%);
+      height: 165px;
+      background: #ffffff;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      border-bottom: 1px solid var(--border);
       overflow: hidden;
+      cursor: pointer;
     }
     .card-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      transition: transform 0.3s ease;
     }
-    .placeholder-icon {
-      font-size: 3rem;
-      margin-bottom: 6px;
-    }
-    .placeholder-text {
-      font-size: 0.65rem;
+    .card:hover .card-media img { transform: scale(1.05); }
+    .fallback-box {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at top, #232018 0%, #141418 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       color: var(--muted);
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
+      font-size: 2.8rem;
     }
     .badge-cond {
       position: absolute;
@@ -236,9 +211,10 @@
       font-weight: 700;
       padding: 3px 8px;
       border-radius: 6px;
-      background: rgba(11, 11, 13, 0.85);
+      background: rgba(11, 11, 13, 0.88);
       color: var(--gold);
-      border: 1px solid rgba(242, 201, 76, 0.35);
+      border: 1px solid rgba(242, 201, 76, 0.4);
+      z-index: 2;
     }
     .card-body {
       padding: 12px;
@@ -247,24 +223,9 @@
       flex: 1;
       gap: 4px;
     }
-    .card-cat {
-      font-size: 0.7rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-    .card-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.25;
-    }
-    .card-price {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--gold);
-      margin-top: 4px;
-    }
+    .card-cat { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .card-title { font-size: 0.92rem; font-weight: 700; color: var(--text); line-height: 1.25; }
+    .card-price { font-size: 0.88rem; font-weight: 700; color: var(--gold); margin-top: 4px; }
     .card-actions {
       margin-top: auto;
       padding-top: 10px;
@@ -294,11 +255,10 @@
       cursor: pointer;
     }
 
-    /* Modal & Drawer */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
+      background: rgba(0, 0, 0, 0.78);
       backdrop-filter: blur(4px);
       z-index: 100;
       display: none;
@@ -317,12 +277,7 @@
       max-height: 90vh;
       overflow-y: auto;
     }
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 12px;
-    }
+    .modal-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
     .close-btn {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -331,14 +286,16 @@
       height: 32px;
       border-radius: 8px;
       cursor: pointer;
-      font-size: 1rem;
     }
-    .spec-list {
-      margin: 12px 0;
-      padding-left: 18px;
-      color: var(--muted);
-      font-size: 0.88rem;
+    .modal-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      background: #1c1c22;
     }
+    .spec-list { margin: 12px 0; padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
     .cart-item {
       display: flex;
       justify-content: space-between;
@@ -347,11 +304,7 @@
       border-bottom: 1px solid var(--border);
       gap: 10px;
     }
-    .qty-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .qty-controls { display: flex; align-items: center; gap: 8px; }
     .qty-btn {
       width: 26px;
       height: 26px;
@@ -374,12 +327,7 @@
       cursor: pointer;
       margin-top: 14px;
     }
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 40px 16px;
-      color: var(--muted);
-    }
+    .empty-state { grid-column: 1 / -1; text-align: center; padding: 40px 16px; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -390,9 +338,7 @@
         <h1>PLUG WENU</h1>
         <p>Your Trusted Online Marketplace</p>
       </div>
-      <button class="cart-btn" onclick="openCart()">
-        🛒 Cart (<span id="cartCount">0</span>)
-      </button>
+      <button class="cart-btn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
     </div>
   </header>
 
@@ -400,7 +346,7 @@
     <div class="hero-card">
       <span class="hero-badge">Nairobi & Countrywide Delivery</span>
       <h2>Modern Electrical Appliances & Electronics</h2>
-      <p>Brand new and clean second-hand fridges, freezers, cookers, smart TVs, soundbars, laptops & phones. Tap any item to view specs or order directly on WhatsApp.</p>
+      <p>Brand new and clean second-hand fridges, freezers, cookers, smart TVs, soundbars, laptops & phones. Tap any product to view specs or order on WhatsApp.</p>
     </div>
   </section>
 
@@ -418,12 +364,10 @@
 
   <main class="grid" id="productGrid"></main>
 
-  <!-- Quick View Modal -->
   <div class="overlay" id="productModal" onclick="if(event.target===this) closeModal('productModal')">
     <div class="modal" id="productModalContent"></div>
   </div>
 
-  <!-- Cart Modal -->
   <div class="overlay" id="cartModal" onclick="if(event.target===this) closeModal('cartModal')">
     <div class="modal">
       <div class="modal-header">
@@ -436,25 +380,25 @@
   </div>
 
   <script>
-    // 1. PUT YOUR WHATSAPP NUMBER HERE (e.g. 254712345678)
+    // Replace with your real WhatsApp number (format: 2547XXXXXXXX)
     const WHATSAPP_NUMBER = "254700000000";
 
-    // 2. ADD YOUR PRODUCT PHOTOS INSIDE image: ""
+    // Swap any image URL with your own uploaded photo path (e.g. "images/fridge.jpg") anytime
     const PRODUCTS = [
-      { id: 1, name: "Smartphones", category: "Phones", condition: "Brand New", price: "Ask for today's price", icon: "📱", image: "", specs: ["Latest models available", "Warranty included", "Fast Nairobi delivery"] },
-      { id: 2, name: "Android Phones", category: "Phones", condition: "Brand New", price: "Ask for today's price", icon: "📲", image: "", specs: ["Samsung, Tecno, Infinix, Redmi", "Dual SIM ready", "Original charger included"] },
-      { id: 3, name: "iPhones", category: "Phones", condition: "Brand New", price: "Ask for today's price", icon: "📱", image: "", specs: ["Factory unlocked", "Clean battery health", "Box & accessories"] },
-      { id: 4, name: "HP Laptops", category: "Laptops", condition: "Second-Hand", price: "Ask for today's price", icon: "💻", image: "", specs: ["Core i5 / i7 options", "8GB–16GB RAM, SSD storage", "Clean ex-UK condition"] },
-      { id: 5, name: "Smart TVs (4K & FHD)", category: "TVs", condition: "Brand New", price: "Ask for today's price", icon: "📺", image: "", specs: ["32\" to 75\" sizes", "Hisense, LG, Sony, Samsung", "Netflix & YouTube built-in"] },
-      { id: 6, name: "Sony / Hisense / LG 1000W Soundbars", category: "Audio", condition: "Brand New", price: "Ask for today's price", icon: "🔊", image: "", specs: ["1000W powerful bass", "Bluetooth, HDMI ARC, USB", "Optional bundle with AirPods & 128GB Flash Drive"] },
-      { id: 7, name: "Woofers & Home Theatres", category: "Audio", condition: "Brand New", price: "Ask for today's price", icon: "🎵", image: "", specs: ["Deep subwoofer bass", "FM Radio, AUX & Bluetooth", "Remote control included"] },
-      { id: 8, name: "Double-Door & Single Fridges", category: "Kitchen", condition: "Brand New", price: "Ask for today's price", icon: "🧊", image: "", specs: ["Energy-saving inverter tech", "Multiple litre capacities", "New & clean second-hand"] },
-      { id: 9, name: "Deep Freezers", category: "Kitchen", condition: "Brand New", price: "Ask for today's price", icon: "❄️", image: "", specs: ["Fast freezing chest freezers", "Ideal for home & business", "Low power consumption"] },
-      { id: 10, name: "Cookers (Gas & Electric)", category: "Kitchen", condition: "Brand New", price: "Ask for today's price", icon: "🔥", image: "", specs: ["3 Gas + 1 Electric / All Gas", "Built-in oven & grill", "Auto-ignition"] },
-      { id: 11, name: "Gas Equipment & Cylinders", category: "Kitchen", condition: "Brand New", price: "Ask for today's price", icon: "🛢️", image: "", specs: ["6kg & 13kg complete sets", "Regulators, hoses & burners", "Safety tested"] },
-      { id: 12, name: "Microwaves & Air Fryers", category: "Kitchen", condition: "Brand New", price: "Ask for today's price", icon: "🍲", image: "", specs: ["20L–30L digital microwaves", "Oil-free air fryers", "Fast heating"] },
-      { id: 13, name: "Washing Machines", category: "Home", condition: "Brand New", price: "Ask for today's price", icon: "🧺", image: "", specs: ["Front & top load options", "6kg to 12kg capacity", "Water & power efficient"] },
-      { id: 14, name: "Blenders & Kettles", category: "Kitchen", condition: "Brand New", price: "Ask for today's price", icon: "☕", image: "", specs: ["Heavy-duty motor blenders", "Stainless steel kettles", "Everyday kitchen essentials"] }
+      { id: 1, name: "Smartphones", category: "Phones", condition: "Brand New", price: "Ask for today's price", icon: "📱", image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80", specs: ["Latest models available", "Warranty included", "Fast Nairobi delivery"] },
+      { id: 2, name: "Android Phones", category: "Phones", condition: "Brand New", price: "Ask for today's price", icon: "📲", image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=600&q=80", specs: ["Samsung, Tecno, Infinix, Redmi", "Dual SIM ready", "Original charger included"] },
+      { id: 3, name: "iPhones", category: "Phones", condition: "Brand New", price: "Ask for today's price", icon: "📱", image: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=600&q=80", specs: ["Factory unlocked", "Clean battery health", "Box & accessories"] },
+      { id: 4, name: "HP Laptops", category: "Laptops", condition: "Second-Hand", price: "Ask for today's price", icon: "💻", image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=600&q=80", specs: ["Core i5 / i7 options", "8GB–16GB RAM, SSD storage", "Clean ex-UK condition"] },
+      { id: 5, name: "Smart TVs (4K & FHD)", category: "TVs", condition: "Brand New", price: "Ask for today's price", icon: "📺", image: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=600&q=80", specs: ["32\" to 75\" sizes", "Hisense, LG, Sony, Samsung", "Netflix & YouTube built-in"] },
+      { id: 6, name: "Sony / Hisense / LG 1000W Soundbars", category: "Audio", condition: "Brand New", price: "Ask for today's price", icon: "🔊", image: "https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=600&q=80", specs: ["1000W powerful bass", "Bluetooth, HDMI ARC, USB", "Optional AirPods & 128GB flash drive bundle"] },
+      { id: 7, name: "Woofers & Home Theatres", category: "Audio", condition: "Brand New", price: "Ask for today's price", icon: "🎵", image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=600&q=80", specs: ["Deep subwoofer bass", "FM Radio, AUX & Bluetooth", "Remote control included"] },
+      { id: 8, name: "Double-Door & Single Fridges", category: "Kitchen", condition: "Brand New", price: "Ask for today's price", icon: "🧊", image: "https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=600&q=80", specs: ["Energy-saving inverter tech", "Multiple litre capacities", "New & clean second-hand"] },
+      { id: 9, name: "Deep Freezers", category: "Kitchen", condition: "Brand New", price: "Ask for today's price", icon: "❄️", image: "https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=600&q=80", specs: ["Fast freezing chest freezers", "Ideal for home & business", "Low power consumption"] },
+      { id: 10, name: "Cookers (Gas & Electric)", category: "Kitchen", condition: "Brand New", price: "Ask for today's price", icon: "🔥", image: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=600&q=80", specs: ["3 Gas + 1 Electric / All Gas", "Built-in oven & grill", "Auto-ignition"] },
+      { id: 11, name: "Gas Equipment & Cylinders", category: "Kitchen", condition: "Brand New", price: "Ask for today's price", icon: "🛢️", image: "https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=600&q=80", specs: ["6kg & 13kg complete sets", "Regulators, hoses & burners", "Safety tested"] },
+      { id: 12, name: "Microwaves & Air Fryers", category: "Kitchen", condition: "Brand New", price: "Ask for today's price", icon: "🍲", image: "https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?auto=format&fit=crop&w=600&q=80", specs: ["20L–30L digital microwaves", "Oil-free air fryers", "Fast heating"] },
+      { id: 13, name: "Washing Machines", category: "Home", condition: "Brand New", price: "Ask for today's price", icon: "🧺", image: "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=600&q=80", specs: ["Front & top load options", "6kg to 12kg capacity", "Water & power efficient"] },
+      { id: 14, name: "Blenders & Kettles", category: "Kitchen", condition: "Brand New", price: "Ask for today's price", icon: "☕", image: "https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=600&q=80", specs: ["Heavy-duty motor blenders", "Stainless steel kettles", "Everyday kitchen essentials"] }
     ];
 
     const CATEGORIES = ["All", ...new Set(PRODUCTS.map(p => p.category))];
@@ -462,8 +406,7 @@
     let cart = [];
 
     function renderChips() {
-      const container = document.getElementById("categoryChips");
-      container.innerHTML = CATEGORIES.map(cat => `
+      document.getElementById("categoryChips").innerHTML = CATEGORIES.map(cat => `
         <button class="chip ${cat === activeCategory ? 'active' : ''}" onclick="setCategory('${cat}')">${cat}</button>
       `).join("");
     }
@@ -486,18 +429,17 @@
 
       const grid = document.getElementById("productGrid");
       if (!filtered.length) {
-        grid.innerHTML = `<div class="empty-state">No products match your search. Try another keyword.</div>`;
+        grid.innerHTML = `<div class="empty-state">No products match your search.</div>`;
         return;
       }
 
       grid.innerHTML = filtered.map(p => `
         <article class="card">
-          <div class="card-media" onclick="viewProduct(${p.id})" style="cursor:pointer;">
+          <div class="card-media" onclick="viewProduct(${p.id})">
             <span class="badge-cond">${p.condition}</span>
-            ${p.image
-              ? `<img src="${p.image}" alt="${p.name}" />`
-              : `<div class="placeholder-icon">${p.icon}</div><div class="placeholder-text">Photo Coming Soon</div>`
-            }
+            <img src="${p.image}" alt="${p.name}" loading="lazy"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="fallback-box" style="display:none;">${p.icon}</div>
           </div>
           <div class="card-body">
             <div class="card-cat">${p.category}</div>
@@ -523,10 +465,9 @@
           </div>
           <button class="close-btn" onclick="closeModal('productModal')">✕</button>
         </div>
+        <img class="modal-img" src="${p.image}" alt="${p.name}" onerror="this.style.display='none'" />
         <div style="color:var(--gold); font-weight:700; margin-bottom:8px;">${p.price}</div>
-        <ul class="spec-list">
-          ${p.specs.map(s => `<li>${s}</li>`).join("")}
-        </ul>
+        <ul class="spec-list">${p.specs.map(s => `<li>${s}</li>`).join("")}</ul>
         <button class="btn-primary" style="width:100%; padding:11px; margin-bottom:8px;" onclick="addToCart(${p.id}); closeModal('productModal');">Add to Cart</button>
         <button class="btn-wa" style="margin-top:0;" onclick="askSingleWhatsApp(${p.id})">Ask Price on WhatsApp</button>
       `;
@@ -579,14 +520,8 @@
       }).join("");
     }
 
-    function openCart() {
-      updateCartUI();
-      document.getElementById("cartModal").classList.add("open");
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
-    }
+    function openCart() { updateCartUI(); document.getElementById("cartModal").classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
     function askSingleWhatsApp(id) {
       const p = PRODUCTS.find(x => x.id === id);
@@ -600,7 +535,7 @@
         const p = PRODUCTS.find(x => x.id === item.id);
         return `• ${item.qty}x ${p.name} (${p.condition})`;
       }).join("\n");
-      const msg = `Hello PLUG WENU, I would like to inquire/order the following items:\n\n${lines}\n\nPlease share today's prices and delivery options.`;
+      const msg = `Hello PLUG WENU, I would like to inquire/order:\n\n${lines}\n\nPlease share today's prices and delivery options.`;
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
