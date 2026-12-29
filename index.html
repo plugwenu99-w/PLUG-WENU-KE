@@ -47,19 +47,8 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .brand h1 {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--gold);
-      letter-spacing: 0.5px;
-      line-height: 1.1;
-    }
-    .brand p {
-      font-size: 0.65rem;
-      color: var(--muted);
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-    }
+    .brand h1 { font-size: 1.25rem; font-weight: 800; color: var(--gold); letter-spacing: 0.5px; line-height: 1.1; }
+    .brand p { font-size: 0.65rem; color: var(--muted); letter-spacing: 0.8px; text-transform: uppercase; }
     .cart-btn {
       background: var(--gold);
       color: #0b0b0d;
@@ -72,11 +61,7 @@
     }
     .cart-btn:hover { background: var(--gold-dark); }
 
-    .hero {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 20px 16px 10px;
-    }
+    .hero { max-width: 1200px; margin: 0 auto; padding: 20px 16px 10px; }
     .hero-card {
       background: linear-gradient(135deg, #1b1811 0%, #141418 60%, #1c1910 100%);
       border: 1px solid rgba(242, 201, 76, 0.25);
@@ -97,14 +82,7 @@
     .hero h2 { font-size: 1.45rem; font-weight: 800; margin-bottom: 6px; }
     .hero p { color: var(--muted); font-size: 0.9rem; max-width: 620px; }
 
-    .controls {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 12px 16px 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .controls { max-width: 1200px; margin: 0 auto; padding: 12px 16px 8px; display: flex; flex-direction: column; gap: 10px; }
     .search-row { display: flex; gap: 8px; }
     .search-input {
       flex: 1;
@@ -126,13 +104,7 @@
       font-size: 0.85rem;
       outline: none;
     }
-    .chips {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: none;
-    }
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
     .chips::-webkit-scrollbar { display: none; }
     .chip {
       background: var(--surface);
@@ -145,15 +117,19 @@
       white-space: nowrap;
       cursor: pointer;
     }
-    .chip.active, .chip:hover {
-      background: var(--gold);
-      color: #0b0b0d;
-      border-color: var(--gold);
+    .chip.active, .chip:hover { background: var(--gold); color: #0b0b0d; border-color: var(--gold); }
+
+    .results-meta {
+      max-width: 1200px;
+      margin: 6px auto 0;
+      padding: 0 16px;
+      font-size: 0.78rem;
+      color: var(--muted);
     }
 
     .grid {
       max-width: 1200px;
-      margin: 12px auto 0;
+      margin: 10px auto 0;
       padding: 0 16px;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -171,10 +147,7 @@
       flex-direction: column;
       transition: border-color 0.2s ease, transform 0.2s ease;
     }
-    .card:hover {
-      border-color: rgba(242, 201, 76, 0.55);
-      transform: translateY(-2px);
-    }
+    .card:hover { border-color: rgba(242, 201, 76, 0.55); transform: translateY(-2px); }
     .card-media {
       position: relative;
       height: 165px;
@@ -185,19 +158,13 @@
       overflow: hidden;
       cursor: pointer;
     }
-    .card-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.3s ease;
-    }
+    .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
     .card:hover .card-media img { transform: scale(1.05); }
     .fallback-box {
       width: 100%;
       height: 100%;
       background: radial-gradient(circle at top, #232018 0%, #141418 75%);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       color: var(--muted);
@@ -216,22 +183,11 @@
       border: 1px solid rgba(242, 201, 76, 0.4);
       z-index: 2;
     }
-    .card-body {
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 4px;
-    }
+    .card-body { padding: 12px; display: flex; flex-direction: column; flex: 1; gap: 4px; }
     .card-cat { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
     .card-title { font-size: 0.92rem; font-weight: 700; color: var(--text); line-height: 1.25; }
     .card-price { font-size: 0.88rem; font-weight: 700; color: var(--gold); margin-top: 4px; }
-    .card-actions {
-      margin-top: auto;
-      padding-top: 10px;
-      display: flex;
-      gap: 6px;
-    }
+    .card-actions { margin-top: auto; padding-top: 10px; display: flex; gap: 6px; }
     .btn-primary {
       flex: 1;
       background: var(--gold);
@@ -254,6 +210,19 @@
       font-weight: 600;
       cursor: pointer;
     }
+
+    .load-more-wrap { max-width: 1200px; margin: 22px auto 0; padding: 0 16px; text-align: center; }
+    .btn-load-more {
+      background: var(--surface);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-load-more:hover { background: var(--gold); color: #0b0b0d; }
 
     .overlay {
       position: fixed;
@@ -287,14 +256,7 @@
       border-radius: 8px;
       cursor: pointer;
     }
-    .modal-img {
-      width: 100%;
-      height: 200px;
-      object-fit: cover;
-      border-radius: 12px;
-      margin-bottom: 12px;
-      background: #1c1c22;
-    }
+    .modal-img { width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin-bottom: 12px; background: #1c1c22; }
     .spec-list { margin: 12px 0; padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
     .cart-item {
       display: flex;
@@ -352,8 +314,8 @@
 
   <section class="controls">
     <div class="search-row">
-      <input type="text" id="searchInput" class="search-input" placeholder="Search LG, Sony, Hisense, TCL TV, fridge..." oninput="renderProducts()" />
-      <select id="conditionFilter" class="condition-select" onchange="renderProducts()">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search LG, Sony, Hisense, TCL TV, fridge..." oninput="resetAndRender()" />
+      <select id="conditionFilter" class="condition-select" onchange="resetAndRender()">
         <option value="All">All Conditions</option>
         <option value="Brand New">Brand New</option>
         <option value="Second-Hand">Second-Hand</option>
@@ -362,7 +324,12 @@
     <div class="chips" id="categoryChips"></div>
   </section>
 
+  <div class="results-meta" id="resultsMeta">Loading products...</div>
   <main class="grid" id="productGrid"></main>
+
+  <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
+    <button class="btn-load-more" id="loadMoreBtn" onclick="loadMore()">Load More</button>
+  </div>
 
   <div class="overlay" id="productModal" onclick="if(event.target===this) closeModal('productModal')">
     <div class="modal" id="productModalContent"></div>
@@ -382,130 +349,47 @@
   <script>
     // Replace with your real WhatsApp number (format: 2547XXXXXXXX)
     const WHATSAPP_NUMBER = "254700000000";
+    const PAGE_SIZE = 20;
 
-    const PRODUCTS = [
-      // --- SOUNDBARS (LG, SONY, HISENSE) ---
-      {
-        id: 101,
-        name: "LG 1000W Soundbar System",
-        category: "Soundbars",
-        condition: "Brand New",
-        price: "Ask for today's price",
-        icon: "🔊",
-        image: "https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=600&q=80",
-        specs: ["1000W powerful bass & clear vocals", "Wireless subwoofer + Bluetooth, HDMI ARC, USB", "Optional bundle: AirPods + 128GB SanDisk Flash Drive"]
-      },
-      {
-        id: 102,
-        name: "Sony 1000W Soundbar & Subwoofer",
-        category: "Soundbars",
-        condition: "Brand New",
-        price: "Ask for today's price",
-        icon: "🔊",
-        image: "https://images.unsplash.com/photo-1558089687-f282ffcbc126?auto=format&fit=crop&w=600&q=80",
-        specs: ["Cinema-grade surround sound", "Bluetooth, Optical, HDMI ARC & USB", "Optional bundle: AirPods + 128GB SanDisk Flash Drive"]
-      },
-      {
-        id: 103,
-        name: "Hisense 1000W Soundbar",
-        category: "Soundbars",
-        condition: "Brand New",
-        price: "Ask for today's price",
-        icon: "🔊",
-        image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=600&q=80",
-        specs: ["Deep bass wireless subwoofer", "Multiple EQ modes (Movie, Music, News)", "Bluetooth, AUX, HDMI ARC & USB"]
-      },
-
-      // --- TCL TVs ---
-      {
-        id: 104,
-        name: "TCL 43\" Full HD / 4K Smart TV",
-        category: "TCL TVs",
-        condition: "Brand New",
-        price: "Ask for today's price",
-        icon: "📺",
-        image: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=600&q=80",
-        specs: ["Android / Google TV OS", "Netflix, YouTube & Prime Video built-in", "Frameless slim design with warranty"]
-      },
-      {
-        id: 105,
-        name: "TCL 55\" 4K UHD Smart TV",
-        category: "TCL TVs",
-        condition: "Brand New",
-        price: "Ask for today's price",
-        icon: "📺",
-        image: "https://images.unsplash.com/photo-1567690187548-f07b1d7bf5a9?auto=format&fit=crop&w=600&q=80",
-        specs: ["4K HDR10 crystal-clear display", "Dolby Audio & voice remote", "Multiple HDMI & USB ports"]
-      },
-      {
-        id: 106,
-        name: "TCL 65\" 4K QLED Smart TV",
-        category: "TCL TVs",
-        condition: "Brand New",
-        price: "Ask for today's price",
-        icon: "📺",
-        image: "https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=600&q=80",
-        specs: ["Vibrant QLED panel", "120Hz smooth motion for sports & gaming", "Google TV with built-in Chromecast"]
-      },
-
-      // --- FRIDGES ---
-      {
-        id: 107,
-        name: "Double-Door No-Frost Fridge",
-        category: "Fridges",
-        condition: "Brand New",
-        price: "Ask for today's price",
-        icon: "🧊",
-        image: "https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=600&q=80",
-        specs: ["Energy-saving inverter compressor", "Available in 200L–450L sizes", "Tempered glass shelves"]
-      },
-      {
-        id: 108,
-        name: "Side-by-Side Inverter Fridge",
-        category: "Fridges",
-        condition: "Brand New",
-        price: "Ask for today's price",
-        icon: "🧊",
-        image: "https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=600&q=80",
-        specs: ["Large family capacity (500L+)", "Water & ice dispenser options", "Digital touch temperature control"]
-      },
-      {
-        id: 109,
-        name: "Single-Door / Mini Fridge",
-        category: "Fridges",
-        condition: "Second-Hand",
-        price: "Ask for today's price",
-        icon: "🧊",
-        image: "https://images.unsplash.com/photo-1536353284924-9220c464e262?auto=format&fit=crop&w=600&q=80",
-        specs: ["Compact 90L–180L capacity", "Ideal for bedsitters & offices", "Clean, tested & ready to use"]
-      },
-
-      // --- OTHER CORE APPLIANCES & ELECTRONICS ---
-      { id: 1, name: "Smartphones", category: "Phones", condition: "Brand New", price: "Ask for today's price", icon: "📱", image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80", specs: ["Latest models available", "Warranty included", "Fast Nairobi delivery"] },
-      { id: 2, name: "Android Phones", category: "Phones", condition: "Brand New", price: "Ask for today's price", icon: "📲", image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=600&q=80", specs: ["Samsung, Tecno, Infinix, Redmi", "Dual SIM ready", "Original charger included"] },
-      { id: 3, name: "iPhones", category: "Phones", condition: "Brand New", price: "Ask for today's price", icon: "📱", image: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=600&q=80", specs: ["Factory unlocked", "Clean battery health", "Box & accessories"] },
-      { id: 4, name: "HP Laptops", category: "Laptops", condition: "Second-Hand", price: "Ask for today's price", icon: "💻", image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=600&q=80", specs: ["Core i5 / i7 options", "8GB–16GB RAM, SSD storage", "Clean ex-UK condition"] },
-      { id: 9, name: "Deep Freezers", category: "Kitchen", condition: "Brand New", price: "Ask for today's price", icon: "❄️", image: "https://images.unsplash.com/photo-1586208958839-06c17cacdf08?auto=format&fit=crop&w=600&q=80", specs: ["Fast freezing chest freezers", "Ideal for home & business", "Low power consumption"] },
-      { id: 10, name: "Cookers (Gas & Electric)", category: "Kitchen", condition: "Brand New", price: "Ask for today's price", icon: "🔥", image: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=600&q=80", specs: ["3 Gas + 1 Electric / All Gas", "Built-in oven & grill", "Auto-ignition"] },
-      { id: 11, name: "Gas Equipment & Cylinders", category: "Kitchen", condition: "Brand New", price: "Ask for today's price", icon: "🛢️", image: "https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=600&q=80", specs: ["6kg & 13kg complete sets", "Regulators, hoses & burners", "Safety tested"] },
-      { id: 12, name: "Microwaves & Air Fryers", category: "Kitchen", condition: "Brand New", price: "Ask for today's price", icon: "🍲", image: "https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?auto=format&fit=crop&w=600&q=80", specs: ["20L–30L digital microwaves", "Oil-free air fryers", "Fast heating"] },
-      { id: 13, name: "Washing Machines", category: "Home", condition: "Brand New", price: "Ask for today's price", icon: "🧺", image: "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=600&q=80", specs: ["Front & top load options", "6kg to 12kg capacity", "Water & power efficient"] },
-      { id: 14, name: "Blenders & Kettles", category: "Kitchen", condition: "Brand New", price: "Ask for today's price", icon: "☕", image: "https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=600&q=80", specs: ["Heavy-duty motor blenders", "Stainless steel kettles", "Everyday kitchen essentials"] }
-    ];
-
-    const CATEGORIES = ["All", ...new Set(PRODUCTS.map(p => p.category))];
+    let PRODUCTS = [];
     let activeCategory = "All";
+    let visibleCount = PAGE_SIZE;
     let cart = [];
 
+    async function loadCatalog() {
+      try {
+        const res = await fetch("./products.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("Failed to load products.json");
+        PRODUCTS = await res.json();
+        renderChips();
+        renderProducts();
+      } catch (err) {
+        document.getElementById("resultsMeta").textContent = "Could not load products.json. Make sure it is in the same folder as index.html.";
+        document.getElementById("productGrid").innerHTML = `<div class="empty-state">Catalog unavailable right now.</div>`;
+      }
+    }
+
     function renderChips() {
-      document.getElementById("categoryChips").innerHTML = CATEGORIES.map(cat => `
+      const categories = ["All", ...new Set(PRODUCTS.map(p => p.category))];
+      document.getElementById("categoryChips").innerHTML = categories.map(cat => `
         <button class="chip ${cat === activeCategory ? 'active' : ''}" onclick="setCategory('${cat}')">${cat}</button>
       `).join("");
     }
 
     function setCategory(cat) {
       activeCategory = cat;
+      visibleCount = PAGE_SIZE;
       renderChips();
+      renderProducts();
+    }
+
+    function resetAndRender() {
+      visibleCount = PAGE_SIZE;
+      renderProducts();
+    }
+
+    function loadMore() {
+      visibleCount += PAGE_SIZE;
       renderProducts();
     }
 
@@ -519,19 +403,27 @@
         return matchCat && matchCond && matchQ;
       });
 
+      const shown = filtered.slice(0, visibleCount);
+      const meta = document.getElementById("resultsMeta");
       const grid = document.getElementById("productGrid");
+      const loadMoreWrap = document.getElementById("loadMoreWrap");
+      const loadMoreBtn = document.getElementById("loadMoreBtn");
+
+      meta.textContent = `Showing ${shown.length} of ${filtered.length} product${filtered.length === 1 ? "" : "s"}`;
+
       if (!filtered.length) {
         grid.innerHTML = `<div class="empty-state">No products match your search.</div>`;
+        loadMoreWrap.style.display = "none";
         return;
       }
 
-      grid.innerHTML = filtered.map(p => `
+      grid.innerHTML = shown.map(p => `
         <article class="card">
           <div class="card-media" onclick="viewProduct(${p.id})">
             <span class="badge-cond">${p.condition}</span>
             <img src="${p.image}" alt="${p.name}" loading="lazy"
                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="fallback-box" style="display:none;">${p.icon}</div>
+            <div class="fallback-box" style="display:none;">${p.icon || "📦"}</div>
           </div>
           <div class="card-body">
             <div class="card-cat">${p.category}</div>
@@ -544,6 +436,13 @@
           </div>
         </article>
       `).join("");
+
+      if (filtered.length > visibleCount) {
+        loadMoreWrap.style.display = "block";
+        loadMoreBtn.textContent = `Load More (${filtered.length - visibleCount} remaining)`;
+      } else {
+        loadMoreWrap.style.display = "none";
+      }
     }
 
     function viewProduct(id) {
@@ -559,7 +458,7 @@
         </div>
         <img class="modal-img" src="${p.image}" alt="${p.name}" onerror="this.style.display='none'" />
         <div style="color:var(--gold); font-weight:700; margin-bottom:8px;">${p.price}</div>
-        <ul class="spec-list">${p.specs.map(s => `<li>${s}</li>`).join("")}</ul>
+        <ul class="spec-list">${(p.specs || []).map(s => `<li>${s}</li>`).join("")}</ul>
         <button class="btn-primary" style="width:100%; padding:11px; margin-bottom:8px;" onclick="addToCart(${p.id}); closeModal('productModal');">Add to Cart</button>
         <button class="btn-wa" style="margin-top:0;" onclick="askSingleWhatsApp(${p.id})">Ask Price on WhatsApp</button>
       `;
@@ -631,8 +530,7 @@
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
-    renderChips();
-    renderProducts();
+    loadCatalog();
   </script>
 </body>
 </html>
