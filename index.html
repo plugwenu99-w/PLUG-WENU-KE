@@ -4,291 +4,237 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PLUG WENU | Electronics & Home Appliances</title>
+<title>PLUG WENU - Online Marketplace</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f6fa;color:#222}
-header{background:#101827;color:white;padding:22px 15px;text-align:center}
-header h1{margin:0;color:#f5b82e;font-size:30px}
-header p{margin:8px 0 0}
-nav{background:#202d40;padding:13px;text-align:center}
-nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
-.hero{background:linear-gradient(120deg,#101827,#344d6c);color:white;text-align:center;padding:45px 15px}
-.hero h2{font-size:30px;margin:0 0 12px}
-.hero p{line-height:1.6}
-.btn{background:#f5b82e;color:#111;border:0;padding:12px 18px;border-radius:6px;font-weight:bold;cursor:pointer}
-.search{padding:20px;text-align:center}
-.search input{width:90%;max-width:500px;padding:14px;border:1px solid #ccc;border-radius:7px;font-size:16px}
-.categories{display:flex;gap:9px;overflow-x:auto;padding:12px}
-.categories button{white-space:nowrap;border:0;padding:11px 15px;background:#202d40;color:white;border-radius:20px;cursor:pointer}
-.categories button.active{background:#f5b82e;color:#111}
-h2.section{text-align:center;margin:25px 0 15px}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:14px;padding:15px;max-width:1100px;margin:auto}
-.product{background:white;border-radius:10px;padding:12px;text-align:center;box-shadow:0 2px 8px #0001}
-.product .pic{height:115px;background:#edf0f5;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:58px}
-.product h3{font-size:15px;margin:12px 0 6px}
-.product p{font-size:13px;color:#666}
-.product button{width:100%;margin-top:7px}
-.cart{background:white;padding:20px;margin:20px 15px;border-radius:10px}
-.cart li{margin:10px 0}
-.payment{background:#fff;padding:25px;margin:20px 15px;border-radius:10px;line-height:1.7}
-.payment h2{color:#16263b}
-footer{background:#101827;color:white;text-align:center;padding:25px;line-height:1.8}
-.whatsapp{background:#168b50;color:white}
+body{margin:0;font-family:Arial;background:#f4f5f8;color:#172033}
+header{background:#101827;color:white;text-align:center;padding:22px}
+.logo{font-size:32px;font-weight:bold;color:#f5b942}
+nav{background:#172033;padding:14px;text-align:center}
+nav a{color:white;text-decoration:none;margin:10px;font-size:14px}
+.hero{background:linear-gradient(120deg,#101827,#304d70);color:white;text-align:center;padding:45px 15px}
+.hero h1{font-size:30px}
+button{cursor:pointer}
+.hero button{background:#f5b942;border:0;padding:13px 25px;font-weight:bold;border-radius:5px}
+.search{padding:20px;max-width:650px;margin:auto}
+.search input{width:100%;padding:15px;border:1px solid #ddd;border-radius:7px;font-size:16px}
+.section{padding:20px 15px;max-width:1200px;margin:auto}
+.categories{display:flex;gap:8px;overflow:auto;padding:10px 0}
+.categories button{white-space:nowrap;padding:11px;border:1px solid #ddd;background:white;border-radius:20px}
+.categories button.active{background:#172033;color:white}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.product{background:white;border-radius:9px;overflow:hidden;box-shadow:0 2px 7px #0001}
+.photo{height:135px;background:#e9edf5;display:flex;align-items:center;justify-content:center;font-size:60px}
+.product-info{padding:12px}
+.product h3{font-size:15px}
+.product p{font-size:12px;color:#667085}
+.price{font-weight:bold;color:#087b55}
+.product button{width:100%;padding:11px;background:#172033;color:white;border:0;border-radius:5px;margin-top:10px}
+.info{background:white;padding:22px;margin:18px 0;border-radius:8px;line-height:1.7}
+#order input,#order textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:5px}
+#order button{width:100%;padding:14px;background:#087b55;color:white;border:0;border-radius:5px}
+footer{background:#101827;color:white;text-align:center;padding:25px;margin-top:30px}
+@media(min-width:650px){.products{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:950px){.products{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
-
 <header>
-<h1>PLUG WENU</h1>
+<div class="logo">PLUG WENU</div>
 <p>Your Trusted Electronics & Home Appliances Marketplace</p>
-<p>New & Second-Hand Products | Nairobi, Kenya</p>
+<p>NEW & SECOND-HAND PRODUCTS | NAIROBI</p>
 </header>
 
 <nav>
 <a href="#home">Home</a>
 <a href="#products">Shop</a>
-<a href="#cart">Cart</a>
 <a href="#payment">M-Pesa</a>
-<a href="#contact">Contact</a>
+<a href="#order">Order</a>
 </nav>
 
 <section class="hero" id="home">
-<h2>Everything You Need, All in One Plug!</h2>
-<p>Phones, TVs, sound systems, kitchen appliances,<br>
-home electronics and much more.</p>
-<p>Affordable prices. Convenient shopping. Nairobi delivery.</p>
-<a href="#products"><button class="btn">SHOP NOW</button></a>
+<h1>WELCOME TO PLUG WENU</h1>
+<p>Everything Electronics. Everything Home. Great Deals.</p>
+<p>Shop quality new and second-hand products across Nairobi.</p>
+<button onclick="document.getElementById('products').scrollIntoView()">SHOP NOW</button>
 </section>
 
 <div class="search">
-<input id="search" type="text" placeholder="Search phones, TVs, washing machines..." oninput="showProducts()">
+<input id="search" placeholder="Search for any product..." oninput="displayProducts()">
 </div>
 
-<h2 class="section">Shop by Category</h2>
+<section class="section">
+<h2>Shop Categories</h2>
 <div class="categories" id="categories"></div>
+</section>
 
-<h2 class="section" id="products">Our Products</h2>
+<section class="section" id="products">
+<h2>Our Products</h2>
+<p id="count"></p>
 <div class="products" id="productList"></div>
-
-<section class="cart" id="cart">
-<h2>🛒 Your Shopping Cart</h2>
-<ul id="cartItems"><li>Your cart is empty.</li></ul>
-<button class="btn whatsapp" onclick="orderWhatsApp()">ORDER ON WHATSAPP</button>
 </section>
 
-<section class="payment" id="payment">
-<h2>💳 M-Pesa Payments</h2>
-<p>We accept M-Pesa payments for convenient shopping.</p>
-<p><b>Payment process:</b></p>
-<ol>
-<li>Select your preferred products.</li>
-<li>Contact us on WhatsApp to confirm availability and price.</li>
-<li>Receive the confirmed M-Pesa payment details.</li>
-<li>Make payment and share confirmation.</li>
-<li>We arrange delivery across Nairobi.</li>
-</ol>
-<p><b>Important:</b> Always confirm payment details directly with PLUG WENU before sending money.</p>
+<section class="section">
+<div class="info" id="payment">
+<h2>M-Pesa Payments</h2>
+<p>Pay through M-Pesa before delivery.</p>
+<p>Contact PLUG WENU to confirm product availability and receive official payment details.</p>
+<p>Always verify payment details before sending money.</p>
+</div>
+<div class="info">
+<h2>Delivery</h2>
+<p>We arrange delivery across Nairobi. Delivery charges are confirmed when ordering.</p>
+</div>
+<div class="info">
+<h2>Product Conditions</h2>
+<p>Both brand-new and second-hand products available. Confirm the exact condition before purchasing.</p>
+</div>
 </section>
 
-<section class="payment" id="contact">
-<h2>Contact PLUG WENU</h2>
-<p>📍 Serving customers across Nairobi</p>
-<p>📱 WhatsApp: Add your business number in the code.</p>
-<p>🚚 Delivery arranged after payment confirmation.</p>
+<section class="section" id="order">
+<div class="info">
+<h2>Place Your Order</h2>
+<input id="customer" placeholder="Your name">
+<input id="phone" placeholder="Your phone number">
+<input id="location" placeholder="Delivery location">
+<textarea id="item" placeholder="Product you want"></textarea>
+<button onclick="sendOrder()">SEND ORDER</button>
+</div>
 </section>
 
 <footer>
 <h2>PLUG WENU</h2>
-Your Home for Electronics & Appliances.
-<p>Quality | Affordability | Convenience</p>
-<p>© 2026 PLUG WENU. All Rights Reserved.</p>
+<p>Your trusted online electronics marketplace.</p>
+<p>Serving Nairobi, Kenya.</p>
+<p>© 2026 PLUG WENU</p>
 </footer>
 
 <script>
-const categories = [
-"All Products",
-"Smartphones",
-"Phones & Tablets",
-"Laptops & Computers",
-"Televisions",
-"Sound Bars",
-"Home Theaters",
-"Speakers & Audio",
-"Washing Machines",
-"Refrigerators & Freezers",
-"Kitchen Appliances",
-"Cooking Appliances",
-"Home Appliances",
-"Cleaning Appliances",
-"Air Conditioners & Fans",
-"Smart Watches",
-"Gaming",
-"Cameras",
-"Accessories"
+const categories=[
+"All Products","Phones","Laptops","Tablets","Televisions",
+"Sound Systems","Speakers & Headphones","Fridges & Freezers",
+"Washing Machines","Kitchen Appliances","Cookers & Ovens",
+"Small Appliances","Gaming","Accessories","Office Equipment",
+"Security & CCTV"
 ];
 
-const products = [
-["Smartphones","iPhone","📱"],
-["Smartphones","Samsung Galaxy","📱"],
-["Smartphones","Tecno Phones","📱"],
-["Smartphones","Infinix Phones","📱"],
-["Smartphones","Itel Phones","📱"],
-["Smartphones","Xiaomi Redmi Phones","📱"],
-["Smartphones","Oppo Phones","📱"],
-["Smartphones","Vivo Phones","📱"],
-["Smartphones","Nokia Phones","📱"],
-["Smartphones","Google Pixel Phones","📱"],
-["Smartphones","OnePlus Phones","📱"],
-["Phones & Tablets","Android Tablets","📲"],
-["Phones & Tablets","iPads","📲"],
-["Phones & Tablets","Basic Phones","☎️"],
-["Laptops & Computers","HP Laptops","💻"],
-["Laptops & Computers","Dell Laptops","💻"],
-["Laptops & Computers","Lenovo Laptops","💻"],
-["Laptops & Computers","MacBooks","💻"],
-["Laptops & Computers","Desktop Computers","🖥️"],
-["Laptops & Computers","Computer Monitors","🖥️"],
-["Televisions","Samsung Smart TVs","📺"],
-["Televisions","LG Smart TVs","📺"],
-["Televisions","Hisense TVs","📺"],
-["Televisions","TCL TVs","📺"],
-["Televisions","Skyworth TVs","📺"],
-["Televisions","Android TVs","📺"],
-["Televisions","Digital TVs","📺"],
-["Sound Bars","Samsung Sound Bars","🔊"],
-["Sound Bars","LG Sound Bars","🔊"],
-["Sound Bars","Sony Sound Bars","🔊"],
-["Sound Bars","Bluetooth Sound Bars","🔊"],
-["Home Theaters","Sony Home Theaters","🎵"],
-["Home Theaters","LG Home Theaters","🎵"],
-["Home Theaters","Samsung Home Theaters","🎵"],
-["Home Theaters","5.1 Home Theater Systems","🎶"],
-["Home Theaters","Surround Sound Systems","🎶"],
-["Speakers & Audio","Bluetooth Speakers","🔈"],
-["Speakers & Audio","Woofers & Subwoofers","🔊"],
-["Speakers & Audio","Party Speakers","🎤"],
-["Speakers & Audio","Amplifiers","🎛️"],
-["Speakers & Audio","Headphones & Earphones","🎧"],
-["Washing Machines","Automatic Washing Machines","🧺"],
-["Washing Machines","Twin Tub Washing Machines","🧺"],
-["Washing Machines","Front Load Washers","🧺"],
-["Washing Machines","Top Load Washers","🧺"],
-["Refrigerators & Freezers","Double Door Fridges","🧊"],
-["Refrigerators & Freezers","Single Door Fridges","🧊"],
-["Refrigerators & Freezers","Chest Freezers","❄️"],
-["Refrigerators & Freezers","Display Fridges","❄️"],
-["Kitchen Appliances","Microwave Ovens","🍲"],
-["Kitchen Appliances","Blenders","🥤"],
-["Kitchen Appliances","Air Fryers","🍟"],
-["Kitchen Appliances","Electric Kettles","🫖"],
-["Kitchen Appliances","Toasters","🍞"],
-["Kitchen Appliances","Coffee Makers","☕"],
-["Kitchen Appliances","Rice Cookers","🍚"],
-["Kitchen Appliances","Food Processors","🥗"],
-["Kitchen Appliances","Pressure Cookers","🍲"],
-["Cooking Appliances","Gas Cookers","🔥"],
-["Cooking Appliances","Electric Cookers","🍳"],
-["Cooking Appliances","Induction Cookers","🍳"],
-["Cooking Appliances","Electric Ovens","♨️"],
-["Cooking Appliances","Gas Stoves","🔥"],
-["Cooking Appliances","Cooker Hoods","🌬️"],
-["Home Appliances","Water Dispensers","🚰"],
-["Home Appliances","Electric Irons","👕"],
-["Home Appliances","Water Heaters","🚿"],
-["Home Appliances","Vacuum Cleaners","🧹"],
-["Home Appliances","Sewing Machines","🧵"],
-["Home Appliances","Electric Showers","🚿"],
-["Cleaning Appliances","Steam Cleaners","🧼"],
-["Cleaning Appliances","Carpet Cleaners","🧹"],
-["Air Conditioners & Fans","Air Conditioners","❄️"],
-["Air Conditioners & Fans","Standing Fans","🌀"],
-["Air Conditioners & Fans","Ceiling Fans","🌀"],
-["Air Conditioners & Fans","Air Coolers","🌬️"],
-["Smart Watches","Apple Watches","⌚"],
-["Smart Watches","Samsung Watches","⌚"],
-["Smart Watches","Fitness Bands","⌚"],
-["Gaming","PlayStation Consoles","🎮"],
-["Gaming","Xbox Consoles","🎮"],
-["Gaming","Gaming Accessories","🕹️"],
-["Cameras","Digital Cameras","📷"],
-["Cameras","Security Cameras","📹"],
-["Cameras","CCTV Systems","📹"],
-["Accessories","Phone Chargers","🔌"],
-["Accessories","Power Banks","🔋"],
-["Accessories","Phone Covers","📱"],
-["Accessories","USB Cables","🔌"],
-["Accessories","Memory Cards","💾"],
-["Accessories","Routers & Wi-Fi Devices","📡"],
-["Accessories","TV Remotes","🎛️"]
+const products=[
+["Phones","Samsung Galaxy Phones","Samsung Galaxy models","📱"],
+["Phones","Apple iPhones","All iPhone models","📱"],
+["Phones","Tecno Phones","Spark, Camon, Phantom, Pop","📱"],
+["Phones","Infinix Phones","Hot, Note, Zero, Smart","📱"],
+["Phones","Xiaomi & Redmi Phones","Redmi, Poco and Xiaomi","📱"],
+["Phones","OPPO Phones","OPPO smartphone range","📱"],
+["Phones","Vivo Phones","Vivo smartphone range","📱"],
+["Phones","Nokia Phones","Nokia smartphones and feature phones","📱"],
+["Phones","Motorola Phones","Motorola smartphones","📱"],
+["Phones","OnePlus & Realme Phones","Other smartphone brands","📱"],
+["Laptops","HP Laptops","Pavilion, EliteBook, ProBook","💻"],
+["Laptops","Dell Laptops","Latitude, Inspiron, XPS","💻"],
+["Laptops","Lenovo Laptops","ThinkPad, IdeaPad, Yoga","💻"],
+["Laptops","Apple MacBooks","MacBook Air and Pro","💻"],
+["Laptops","Acer & Asus Laptops","Acer, Asus and more","💻"],
+["Laptops","Desktop Computers","Desktop PCs and monitors","🖥️"],
+["Tablets","Apple iPads","All iPad models","📱"],
+["Tablets","Samsung Tablets","Galaxy Tab range","📱"],
+["Tablets","Android Tablets","Various Android tablets","📱"],
+["Televisions","Samsung Smart TVs","Samsung television range","📺"],
+["Televisions","LG Smart TVs","LG television range","📺"],
+["Televisions","Hisense TVs","Hisense television range","📺"],
+["Televisions","TCL TVs","TCL television range","📺"],
+["Televisions","Sony TVs","Sony television range","📺"],
+["Televisions","Skyworth & Vitron TVs","Other television brands","📺"],
+["Sound Systems","Soundbars","LG, Samsung, JBL and more","🔊"],
+["Sound Systems","Home Theatre Systems","Surround sound systems","🔊"],
+["Sound Systems","Woofer Systems","Powerful bass systems","🔊"],
+["Speakers & Headphones","Bluetooth Speakers","Portable and party speakers","🔈"],
+["Speakers & Headphones","Headphones","Wireless and wired headphones","🎧"],
+["Speakers & Headphones","Earbuds","Bluetooth and wireless earbuds","🎧"],
+["Fridges & Freezers","Single Door Fridges","Single door refrigerators","❄️"],
+["Fridges & Freezers","Double Door Fridges","Double door refrigerators","❄️"],
+["Fridges & Freezers","Side By Side Fridges","Large capacity refrigerators","❄️"],
+["Fridges & Freezers","Chest Freezers","Chest and upright freezers","❄️"],
+["Washing Machines","Automatic Washing Machines","Front and top load","🧺"],
+["Washing Machines","Twin Tub Washing Machines","Twin tub machines","🧺"],
+["Kitchen Appliances","Microwave Ovens","Microwave and convection","🍲"],
+["Kitchen Appliances","Blenders","Blenders and food processors","🥤"],
+["Kitchen Appliances","Electric Kettles","Electric water kettles","☕"],
+["Kitchen Appliances","Toasters","Bread and sandwich toasters","🍞"],
+["Kitchen Appliances","Air Fryers","Air fryers and cookers","🍟"],
+["Kitchen Appliances","Rice Cookers","Electric rice cookers","🍚"],
+["Kitchen Appliances","Mixers","Kitchen mixers","🥣"],
+["Cookers & Ovens","Electric Cookers","Electric cookers and ovens","🍳"],
+["Cookers & Ovens","Gas Cookers","Gas cookers and ovens","🍳"],
+["Cookers & Ovens","Hot Plates","Single and double hot plates","🔥"],
+["Small Appliances","Electric Irons","Dry and steam irons","👕"],
+["Small Appliances","Vacuum Cleaners","Home vacuum cleaners","🧹"],
+["Small Appliances","Electric Fans","Standing and table fans","🌀"],
+["Small Appliances","Water Dispensers","Hot and cold dispensers","🚰"],
+["Gaming","PlayStation Consoles","PS4 and PS5","🎮"],
+["Gaming","Xbox Consoles","Xbox gaming consoles","🎮"],
+["Gaming","Nintendo Switch","Nintendo consoles and games","🎮"],
+["Accessories","Phone Chargers","Fast chargers and adapters","🔌"],
+["Accessories","USB Cables","Charging and data cables","🔌"],
+["Accessories","Power Banks","Portable charging devices","🔋"],
+["Accessories","Phone Covers","Phone cases and screen guards","📱"],
+["Accessories","Smart Watches","Smart watches and bands","⌚"],
+["Office Equipment","Printers","HP, Canon and Epson","🖨️"],
+["Office Equipment","Scanners","Document scanners","📄"],
+["Office Equipment","Wi-Fi Routers","Internet and networking devices","📡"],
+["Security & CCTV","CCTV Cameras","Indoor and outdoor cameras","📷"],
+["Security & CCTV","DVR & NVR Systems","Security recording systems","📹"]
 ];
 
-let selected = "All Products";
-let cart = [];
+let selected="All Products";
 
-function showCategories(){
-document.getElementById("categories").innerHTML =
-categories.map(c =>
-`<button class="${selected===c?'active':''}" onclick="selectCategory('${c}')">${c}</button>`
-).join("");
+function buildCategories(){
+document.getElementById("categories").innerHTML=
+categories.map(c=>`<button class="${selected===c?'active':''}" onclick="selectCategory('${c}')">${c}</button>`).join("");
 }
 
 function selectCategory(c){
 selected=c;
-showCategories();
-showProducts();
+buildCategories();
+displayProducts();
 }
 
-function showProducts(){
-const search=document.getElementById("search").value.toLowerCase();
-const filtered=products.filter(p=>
-(selected==="All Products" || p[0]===selected) &&
-p[1].toLowerCase().includes(search)
+function displayProducts(){
+let q=document.getElementById("search").value.toLowerCase();
+let list=products.filter(p=>
+(selected==="All Products"||p[0]===selected)&&
+p.join(" ").toLowerCase().includes(q)
 );
-
-document.getElementById("productList").innerHTML=filtered.length ?
-filtered.map(p=>`
+document.getElementById("count").textContent=list.length+" product listings";
+document.getElementById("productList").innerHTML=list.map(p=>`
 <div class="product">
-<div class="pic">${p[2]}</div>
+<div class="photo">${p[3]}</div>
+<div class="product-info">
 <h3>${p[1]}</h3>
-<p>${p[0]}</p>
-<p><b>Price: Ask us</b></p>
-<p>New & second-hand options subject to availability.</p>
-<button class="btn" onclick="addCart('${p[1]}')">ADD TO CART</button>
-</div>`).join("") :
-"<p>No products found. Try another search.</p>";
+<p>${p[2]}</p>
+<p class="price">CONTACT FOR PRICE</p>
+<p>New / Second-hand</p>
+<button onclick="choose('${p[1]}')">ENQUIRE NOW</button>
+</div>
+</div>`).join("")||"<p>No products found.</p>";
 }
 
-function addCart(name){
-cart.push(name);
-updateCart();
+function choose(name){
+document.getElementById("item").value=name;
+document.getElementById("order").scrollIntoView({behavior:"smooth"});
 }
 
-function updateCart(){
-document.getElementById("cartItems").innerHTML=cart.length ?
-cart.map((item,i)=>`<li>${item} <button onclick="removeCart(${i})">Remove</button></li>`).join("") :
-"<li>Your cart is empty.</li>";
+function sendOrder(){
+let n=document.getElementById("customer").value.trim();
+let p=document.getElementById("phone").value.trim();
+let l=document.getElementById("location").value.trim();
+let i=document.getElementById("item").value.trim();
+if(!n||!p||!l||!i){alert("Please fill in all fields");return;}
+let msg=`Hello PLUG WENU. My name is ${n}. Phone: ${p}. Location: ${l}. Product: ${i}. Please confirm availability and price.`;
+alert("Please add your official WhatsApp number to activate order sending.");
 }
 
-function removeCart(i){
-cart.splice(i,1);
-updateCart();
-}
-
-function orderWhatsApp(){
-if(!cart.length){
-alert("Please add products to your cart first.");
-return;
-}
-const phone="2547XXXXXXXX";
-const message="Hello PLUG WENU! I would like to order:\n\n"+
-cart.map(x=>"• "+x).join("\n")+
-"\n\nPlease confirm availability, condition, prices and M-Pesa payment details.";
-window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank");
-}
-
-showCategories();
-showProducts();
+buildCategories();
+displayProducts();
 </script>
 </body>
-</html<
+</html>
