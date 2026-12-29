@@ -207,8 +207,9 @@ p.join(" ").toLowerCase().includes(q)
 document.getElementById("count").textContent=list.length+" product listings";
 document.getElementById("productList").innerHTML=list.map(p=>`
 <div class="product">
-<div class="photo">${p[3]}</div>
-<div class="product-info">
+<div class="photo">
+<img src="${p[3]}" alt="${p[1]}" loading="lazy">
+</div>
 <h3>${p[1]}</h3>
 <p>${p[2]}</p>
 <p class="price">CONTACT FOR PRICE</p>
