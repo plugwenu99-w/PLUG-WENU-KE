@@ -3,227 +3,303 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PLUG WENU | Kenya</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>PLUG WENU | Shop Smart</title>
 <style>
+:root{--gold:#d6aa45;--dark:#101010;--panel:#1b1b1b;--white:#fff;--muted:#aaa}
 *{box-sizing:border-box}
-body{margin:0;background:#f4f5f7;color:#18202d;font-family:Arial,sans-serif}
-header{background:#101827;color:white;text-align:center;padding:24px}
-header h1{font-size:35px;color:#ffbd35;margin:0}
-header p{margin:8px}
-nav{background:#ffbd35;padding:14px;text-align:center}
-nav a{color:#111;text-decoration:none;font-weight:bold;margin:9px}
-.hero{background:linear-gradient(120deg,#101827,#34445d);color:white;text-align:center;padding:55px 15px}
-.hero h2{font-size:32px;margin:5px}
-.hero button,.buy{background:#087b48;color:white;border:0;padding:13px 20px;border-radius:7px;font-weight:bold}
-.section-title{text-align:center;margin:30px 10px 15px}
-.search{text-align:center;padding:15px}
-.search input{width:95%;max-width:500px;padding:14px;border:1px solid #ccc;border-radius:8px;font-size:16px}
-.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px}
-.category{background:white;border-radius:12px;overflow:hidden;box-shadow:0 3px 10px #ddd;cursor:pointer}
-.category img{width:100%;height:125px;object-fit:cover}
-.category h3{text-align:center;font-size:15px;padding:8px;margin:0}
-.category p{text-align:center;color:#777;font-size:12px}
-.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px}
-.product{background:white;border-radius:12px;overflow:hidden;box-shadow:0 3px 10px #ddd}
-.product img{width:100%;height:145px;object-fit:cover;background:#eee}
-.product h3{font-size:15px;padding:0 10px}
-.product p{font-size:13px;padding:0 10px;color:#555}
-.product button{width:100%;padding:13px;border:0;background:#087b48;color:white;font-weight:bold}
-.back{margin:12px;padding:12px 18px;background:#18202d;color:white;border:0;border-radius:7px}
-.hidden{display:none}
-.info{background:white;margin:15px;padding:22px;text-align:center;border-radius:12px;line-height:1.7}
-footer{background:#101827;color:white;text-align:center;padding:25px}
-@media(min-width:700px){
-.categories{grid-template-columns:repeat(4,1fr)}
-.products{grid-template-columns:repeat(4,1fr)}
-.category img{height:180px}
-.product img{height:190px}
-}
+body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
+header{background:#080808;padding:18px 5%;border-bottom:1px solid #393021;position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:900;color:var(--gold);letter-spacing:1px}
+.logo span{color:white}
+.tagline{font-size:11px;color:#aaa;margin-top:4px}
+button{cursor:pointer;border:0;border-radius:7px;padding:11px 15px;font-weight:bold}
+.gold{background:var(--gold);color:#111}
+.darkbtn{background:#292929;color:white;border:1px solid #555}
+.hero{padding:42px 5%;background:linear-gradient(110deg,#201a0c,#101010 70%);text-align:center}
+.hero h1{font-size:clamp(30px,6vw,48px);margin:0 0 12px}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#ccc;line-height:1.6}
+.search{width:min(600px,100%);padding:15px;border-radius:8px;border:1px solid #555;background:#222;color:white;margin-top:15px;font-size:16px}
+main{padding:25px 5%;max-width:1300px;margin:auto}
+.section-title{font-size:23px;margin:20px 0 15px}
+.section-title span{color:var(--gold)}
+.categories{display:flex;gap:9px;overflow-x:auto;padding:5px 0 15px}
+.cat{white-space:nowrap;background:#242424;color:white;border:1px solid #444}
+.cat.active,.cat:hover{background:var(--gold);color:#111}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px}
+.product{background:var(--panel);border:1px solid #333;border-radius:11px;overflow:hidden;cursor:pointer;transition:.2s}
+.product:hover{transform:translateY(-3px);border-color:var(--gold)}
+.photo{height:145px;background:linear-gradient(140deg,#302817,#171717);display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--gold);font-size:48px}
+.photo small{font-size:10px;color:#aaa;margin-top:8px}
+.product-info{padding:12px}
+.product h3{font-size:14px;line-height:1.4;margin:0 0 8px}
+.price{color:var(--gold);font-weight:bold;margin:7px 0}
+.muted{color:#aaa;font-size:12px}
+.product button{width:100%;margin-top:9px}
+.panel{background:#1b1b1b;border:1px solid #393939;border-radius:12px;padding:18px;margin-top:25px}
+footer{background:#080808;padding:28px 5%;margin-top:35px;color:#aaa;line-height:1.8}
+footer strong{color:var(--gold)}
+#detail{display:none;position:fixed;inset:0;background:#101010;z-index:10;overflow:auto;padding:20px}
+.detailbox{max-width:700px;margin:20px auto;background:#1c1c1c;border:1px solid #555;border-radius:12px;padding:20px}
+.detailphoto{height:230px;font-size:75px;background:#302817;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--gold)}
+.detailphoto small{font-size:12px;color:#ccc}
+.specs{width:100%;border-collapse:collapse;margin:15px 0}
+.specs td{padding:11px;border-bottom:1px solid #444;font-size:14px}
+.specs td:first-child{color:#bbb;width:42%}
+.actionrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.actionrow button{flex:1}
+#cart{display:none;position:fixed;inset:0;background:#101010;z-index:11;overflow:auto;padding:20px}
+.cartbox{max-width:650px;margin:20px auto;background:#1b1b1b;padding:20px;border-radius:12px}
+.cartline{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #444;padding:12px 0}
+input,select{padding:12px;border-radius:7px;background:#292929;color:white;border:1px solid #555;width:100%;margin:7px 0}
+.empty{color:#aaa;padding:25px;text-align:center}
+@media(max-width:500px){header{padding:13px 4%}.hero{padding:35px 4%}main{padding:18px 4%}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo{height:125px}}
 </style>
 </head>
 <body>
 
 <header>
-<h1>PLUG WENU</h1>
-<p>YOUR PLUG FOR QUALITY DEALS!</p>
-<p>Brand New & Second-Hand Electronics</p>
+ <div class="top">
+  <div>
+   <div class="logo">PLUG <span>WENU</span></div>
+   <div class="tagline">YOUR TRUSTED ONLINE MARKETPLACE</div>
+  </div>
+  <button class="gold" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+ </div>
 </header>
 
-<nav>
-<a href="#home">HOME</a>
-<a href="#categories">SHOP</a>
-<a href="#contact">CONTACT</a>
-</nav>
-
-<section class="hero" id="home">
-<h2>WELCOME TO PLUG WENU</h2>
-<p>Discover amazing electronics and home appliances.</p>
-<p>Great deals • Quality products • Nairobi delivery</p>
-<button onclick="document.getElementById('categories').scrollIntoView()">EXPLORE PRODUCTS</button>
+<section class="hero">
+ <h1>SHOP SMART. <span>LIVE BETTER.</span></h1>
+ <p>Electronics, home appliances and everyday essentials.<br>Brand new and carefully selected second-hand deals across Nairobi.</p>
+ <input class="search" id="search" placeholder="Search phones, TVs, soundbars, fridges..." oninput="render()">
 </section>
 
-<div class="search">
-<input id="search" placeholder="Search products or brands..." oninput="searchProducts()">
-</div>
+<main>
+ <h2 class="section-title">Shop by <span>Category</span></h2>
+ <div class="categories" id="categories"></div>
 
-<section id="categoryPage">
-<h2 class="section-title" id="categories">SHOP BY CATEGORY</h2>
-<div class="categories" id="categoryGrid"></div>
-</section>
+ <div class="top">
+  <h2 class="section-title">Explore <span>Our Products</span></h2>
+  <select id="condition" onchange="render()" style="width:auto">
+   <option value="all">All conditions</option>
+   <option value="Brand new">Brand new</option>
+   <option value="Second-hand">Second-hand</option>
+  </select>
+ </div>
+ <div class="grid" id="products"></div>
 
-<section id="productPage" class="hidden">
-<button class="back" onclick="goBack()">← ALL CATEGORIES</button>
-<h2 class="section-title" id="categoryHeading"></h2>
-<div class="products" id="productGrid"></div>
-</section>
+ <div class="panel">
+  <h2>Why shop with <span style="color:#d6aa45">PLUG WENU?</span></h2>
+  <p>✓ Wide selection of electronics and home appliances.</p>
+  <p>✓ Brand-new and second-hand options.</p>
+  <p>✓ Convenient ordering through WhatsApp.</p>
+  <p>✓ Delivery arranged across Nairobi.</p>
+  <p>✓ M-Pesa payment arrangements before delivery.</p>
+ </div>
 
-<div class="info">
-<h2>M-PESA PAYMENTS</h2>
-<p>Pay before delivery. Contact our team for verified payment instructions and order confirmation.</p>
-</div>
-
-<div class="info">
-<h2>DELIVERY ACROSS NAIROBI</h2>
-<p>We arrange convenient delivery for your orders.</p>
-<p>New and second-hand products available.</p>
-</div>
-
-<div class="info" id="contact">
-<h2>READY TO SHOP?</h2>
-<p>Talk to PLUG WENU on WhatsApp.</p>
-<button class="buy" onclick="order('Hello PLUG WENU, I would like to make an enquiry.')">CHAT WITH US</button>
-<p>0793279289</p>
-</div>
+ <div class="panel">
+  <h2>Payment & Delivery</h2>
+  <p>We arrange M-Pesa payment confirmation before dispatch. Contact us on WhatsApp for the correct payment details and delivery arrangements. Never send money to an unverified number.</p>
+ </div>
+</main>
 
 <footer>
-<h2>PLUG WENU</h2>
-<p>Your Plug for Quality Deals!</p>
-<p>Online Shopping Across Nairobi, Kenya</p>
-<p>© 2026 PLUG WENU</p>
+ <div class="logo">PLUG <span>WENU</span></div>
+Your trusted online marketplace in Nairobi, Kenya.<br>
+<strong>Shop with confidence. Shop with PLUG WENU.</strong><br>
+WhatsApp: 0793279289<br>
+© 2026 PLUG WENU. All rights reserved.
 </footer>
 
+<div id="detail">
+ <div class="detailbox">
+  <button class="darkbtn" onclick="closeDetail()">← Back to products</button>
+  <div id="detailContent"></div>
+ </div>
+</div>
+
+<div id="cart">
+ <div class="cartbox">
+  <button class="darkbtn" onclick="closeCart()">← Continue shopping</button>
+  <h2>Your Shopping Cart 🛒</h2>
+  <div id="cartItems"></div>
+  <h3 id="total"></h3>
+  <p class="muted">Final prices and availability are confirmed before payment.</p>
+  <button class="gold" style="width:100%" onclick="checkout()">ORDER THROUGH WHATSAPP</button>
+ </div>
+</div>
+
 <script>
-const phone="254793279289";
+const WHATSAPP = "254793279289";
 
-function order(message){
-window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank");
-}
-
-const categories=[
-{name:"Smartphones",image:"photo-1511707171634-5f897ff02aa9"},
-{name:"Televisions",image:"photo-1593359677879-a4bb92f829d1"},
-{name:"Soundbars",image:"photo-1545454675-3531b543be5d"},
-{name:"Home Theatres",image:"photo-1608043152269-423dbba4e7e1"},
-{name:"Refrigerators",image:"photo-1571175443880-49e1d25b2bc5"},
-{name:"Microwaves",image:"photo-1574269909862-7e1d70bb8078"},
-{name:"Cookers & Ovens",image:"photo-1556911220-e15b29be8c8f"},
-{name:"Washing Machines",image:"photo-1626806787461-102c1bfaaea1"},
-{name:"Water Dispensers",image:"photo-1602143407151-7111542de6e8"},
-{name:"Laptops & Computers",image:"photo-1496181133206-80ce9b88a853"},
-{name:"Kitchen Appliances",image:"photo-1556911220-e15b29be8c8f"},
-{name:"Headphones & Speakers",image:"photo-1505740420928-5e560c06d30e"},
-{name:"Smartwatches",image:"photo-1523275335684-37898b6baf30"},
-{name:"Gaming",image:"photo-1486401899868-0e435ed85128"},
-{name:"Cameras",image:"photo-1516035069371-29a1b244cc32"},
-{name:"Accessories",image:"photo-1583863788434-e58a36330cf0"}
+const categories = [
+"All Products","Phones","Laptops","Televisions","Soundbars",
+"Home Theatres","Refrigerators","Microwaves","Water Dispensers",
+"Cookers & Ovens","Washing Machines","Kitchen Appliances",
+"Speakers","Headphones","Smartwatches","Gaming","Cameras",
+"Accessories"
 ];
 
-const products=[
-["LG Soundbars","Soundbars","Latest LG soundbar models","photo-1545454675-3531b543be5d"],
-["Sony Soundbars","Soundbars","Latest Sony soundbar models","photo-1608043152269-423dbba4e7e1"],
-["Hisense Soundbars","Soundbars","Latest Hisense soundbar models","photo-1545454675-3531b543be5d"],
-["LG TVs","Televisions","Latest LG Smart TVs","photo-1593359677879-a4bb92f829d1"],
-["Sony TVs","Televisions","Latest Sony Smart TVs","photo-1593784991095-a205069470b6"],
-["Hisense TVs","Televisions","Latest Hisense Smart TVs","photo-1593359677879-a4bb92f829d1"],
-["TCL TVs","Televisions","Latest TCL Smart TVs","photo-1593784991095-a205069470b6"],
-["Samsung TVs","Televisions","Latest Samsung Smart TVs","photo-1593359677879-a4bb92f829d1"],
-["Android Phones","Smartphones","Latest Android phones","photo-1511707171634-5f897ff02aa9"],
-["Samsung Phones","Smartphones","Latest Samsung phones","photo-1598327105666-5b89351aff97"],
-["iPhones","Smartphones","Latest Apple iPhones","photo-1592750475338-74b7b21085ab"],
-["Tecno Phones","Smartphones","Latest Tecno phones","photo-1511707171634-5f897ff02aa9"],
-["Infinix Phones","Smartphones","Latest Infinix phones","photo-1598327105666-5b89351aff97"],
-["Home Theatre Systems","Home Theatres","Various brands and models","photo-1608043152269-423dbba4e7e1"],
-["Refrigerators","Refrigerators","Various sizes and brands","photo-1571175443880-49e1d25b2bc5"],
-["Microwave Ovens","Microwaves","Various brands and sizes","photo-1574269909862-7e1d70bb8078"],
-["Gas Cookers","Cookers & Ovens","Different sizes and brands","photo-1556911220-e15b29be8c8f"],
-["Electric Cookers","Cookers & Ovens","Modern electric cookers","photo-1586201375761-83865001e31c"],
-["Washing Machines","Washing Machines","Various capacities and brands","photo-1626806787461-102c1bfaaea1"],
-["Water Dispensers","Water Dispensers","Hot and cold dispensers","photo-1602143407151-7111542de6e8"],
-["Laptops","Laptops & Computers","New and second-hand laptops","photo-1496181133206-80ce9b88a853"],
-["Blenders","Kitchen Appliances","Different brands and sizes","photo-1570222094114-d054a817e56b"],
-["Air Fryers","Kitchen Appliances","Modern air fryers","photo-1626082927389-6cd097cdc6ec"],
-["Headphones","Headphones & Speakers","Wireless and wired headphones","photo-1505740420928-5e560c06d30e"],
-["Smartwatches","Smartwatches","Various brands","photo-1523275335684-37898b6baf30"],
-["Gaming Consoles","Gaming","Latest gaming systems","photo-1486401899868-0e435ed85128"],
-["Digital Cameras","Cameras","Various camera models","photo-1516035069371-29a1b244cc32"],
-["Chargers & Power Banks","Accessories","Phone and laptop accessories","photo-1609091839311-d5365f9ff1c5"]
-];
+const products = [
+["Phones","Smartphones","📱"],
+["Phones","Android Phones","📱"],
+["Phones","iPhones","📱"],
+["Laptops","HP Laptops","💻"],
+["Laptops","Dell Laptops","💻"],
+["Laptops","Lenovo Laptops","💻"],
+["Televisions","LG Smart TVs","📺"],
+["Televisions","Samsung Smart TVs","📺"],
+["Televisions","Sony Smart TVs","📺"],
+["Televisions","TCL Smart TVs","📺"],
+["Televisions","Hisense Smart TVs","📺"],
+["Soundbars","LG Soundbars","🔊"],
+["Soundbars","Sony Soundbars","🔊"],
+["Soundbars","Hisense Soundbars","🔊"],
+["Home Theatres","Home Theatre Systems","🎵"],
+["Refrigerators","Double Door Fridges","🧊"],
+["Refrigerators","Side-by-Side Fridges","🧊"],
+["Refrigerators","Single Door Fridges","🧊"],
+["Microwaves","Digital Microwaves","♨️"],
+["Microwaves","Manual Microwaves","♨️"],
+["Water Dispensers","Hot & Cold Dispensers","🚰"],
+["Cookers & Ovens","Gas Cookers","🍳"],
+["Cookers & Ovens","Electric Cookers","🍳"],
+["Cookers & Ovens","Built-in Ovens","🍳"],
+["Washing Machines","Front Load Washers","🫧"],
+["Washing Machines","Top Load Washers","🫧"],
+["Kitchen Appliances","Blenders & Mixers","🥤"],
+["Kitchen Appliances","Air Fryers","🍟"],
+["Kitchen Appliances","Rice Cookers","🍚"],
+["Speakers","Bluetooth Speakers","🔊"],
+["Headphones","Wireless Headphones","🎧"],
+["Smartwatches","Smart Watches","⌚"],
+["Gaming","Gaming Consoles","🎮"],
+["Cameras","Digital Cameras","📷"],
+["Accessories","Chargers & Cables","🔌"]
+].map((p,i)=>({
+ id:i+1,category:p[0],name:p[1],icon:p[2],
+ price:"Ask for today's price",
+ condition:"Brand new",
+ model:"Confirm exact model",
+ specs:[
+  ["Brand","Confirm with seller"],
+  ["Model","Confirm exact model"],
+  ["Specifications","Ask us for full specifications"],
+  ["Condition","Brand new or second-hand options subject to availability"],
+  ["Warranty","Confirm with seller"],
+  ["Availability","Contact PLUG WENU"]
+ ]
+}));
 
-let currentCategory="";
-
-function imageUrl(id){
-return "https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=600&q=80";
-}
+let selectedCategory="All Products";
+let cart=[];
 
 function renderCategories(){
-document.getElementById("categoryGrid").innerHTML=categories.map(c=>`
-<div class="category" onclick="openCategory('${c.name}')">
-<img src="${imageUrl(c.image)}" alt="${c.name}" onerror="this.src='https://placehold.co/500x300?text=PLUG+WENU'">
-<h3>${c.name}</h3>
-<p>Tap to explore →</p>
-</div>`).join("");
+ document.getElementById("categories").innerHTML=categories.map(c=>
+ `<button class="cat ${c===selectedCategory?'active':''}" onclick="selectCategory('${c}')">${c}</button>`
+ ).join("");
 }
 
-function openCategory(name){
-currentCategory=name;
-document.getElementById("categoryPage").classList.add("hidden");
-document.getElementById("productPage").classList.remove("hidden");
-document.getElementById("categoryHeading").textContent=name;
-document.getElementById("search").value="";
-showCategoryProducts();
-document.getElementById("productPage").scrollIntoView();
+function selectCategory(c){
+ selectedCategory=c;
+ renderCategories();
+ render();
 }
 
-function showCategoryProducts(){
-let found=products.filter(p=>p[1]===currentCategory);
-document.getElementById("productGrid").innerHTML=found.map(p=>`
-<div class="product">
-<img src="${imageUrl(p[3])}" alt="${p[0]}" onerror="this.src='https://placehold.co/500x350?text=PLUG+WENU'">
-<h3>${p[0]}</h3>
-<p>${p[2]}</p>
-<p>New & Second-Hand options</p>
-<p><b>Price: Ask for today's price</b></p>
-<button onclick="order('Hello PLUG WENU, I am interested in '+${JSON.stringify(p[0])}+'. Please send available models, pictures and prices.')">ENQUIRE / ORDER</button>
-</div>`).join("") || "<p>Contact us for available products.</p>";
+function render(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const condition=document.getElementById("condition").value;
+ const filtered=products.filter(p=>
+  (selectedCategory==="All Products"||p.category===selectedCategory)&&
+  (p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q))&&
+  (condition==="all"||p.condition===condition)
+ );
+ document.getElementById("products").innerHTML=filtered.length?filtered.map(p=>`
+ <div class="product" onclick="showDetail(${p.id})">
+  <div class="photo">${p.icon}<small>PRODUCT PHOTO TO BE ADDED</small></div>
+  <div class="product-info">
+   <h3>${p.name}</h3>
+   <div class="muted">${p.category}</div>
+   <div class="price">${p.price}</div>
+   <div class="muted">${p.condition}</div>
+   <button class="gold" onclick="event.stopPropagation();showDetail(${p.id})">View product</button>
+  </div>
+ </div>`).join(""):`<div class="empty">No products found. Try another search.</div>`;
 }
 
-function goBack(){
-document.getElementById("productPage").classList.add("hidden");
-document.getElementById("categoryPage").classList.remove("hidden");
-document.getElementById("search").value="";
+function showDetail(id){
+ const p=products.find(x=>x.id===id);
+ document.getElementById("detailContent").innerHTML=`
+  <div class="detailphoto">${p.icon}<small>Authentic product photo coming soon</small></div>
+  <h2>${p.name}</h2>
+  <div class="price">${p.price}</div>
+  <p class="muted">${p.category} | ${p.condition}</p>
+  <h3>Product specifications</h3>
+  <table class="specs">${p.specs.map(s=>`<tr><td>${s[0]}</td><td>${s[1]}</td></tr>`).join("")}</table>
+  <p>Need a specific brand, model or specification? Contact us to confirm the exact product, price and availability.</p>
+  <div class="actionrow">
+   <button class="gold" onclick="addToCart(${p.id})">ADD TO CART</button>
+   <button class="darkbtn" onclick="orderOne(${p.id})">ORDER ON WHATSAPP</button>
+  </div>`;
+ document.getElementById("detail").style.display="block";
 }
 
-function searchProducts(){
-let q=document.getElementById("search").value.toLowerCase();
-if(!q){
-goBack();
-return;
+function closeDetail(){
+ document.getElementById("detail").style.display="none";
 }
-document.getElementById("categoryPage").classList.add("hidden");
-document.getElementById("productPage").classList.remove("hidden");
-document.getElementById("categoryHeading").textContent="SEARCH RESULTS";
-let found=products.filter(p=>p.join(" ").toLowerCase().includes(q));
-document.getElementById("productGrid").innerHTML=found.map(p=>`
-<div class="product">
-<img src="${imageUrl(p[3])}" alt="${p[0]}" onerror="this.src='https://placehold.co/500x350?text=PLUG+WENU'">
-<h3>${p[0]}</h3>
-<p>${p[2]}</p>
-<button onclick="order('Hello, I want to order ${p[0]}')">ENQUIRE / ORDER</button>
-</div>`).join("")||"<p>No matching products found.</p>";
+
+function addToCart(id){
+ const p=products.find(x=>x.id===id);
+ cart.push(p);
+ updateCart();
+ closeDetail();
+ alert("Product added to your cart!");
+}
+
+function updateCart(){
+ document.getElementById("cartCount").textContent=cart.length;
+ document.getElementById("cartItems").innerHTML=cart.length?cart.map((p,i)=>`
+ <div class="cartline">
+  <span>${p.name}<br><small>${p.price}</small></span>
+  <button class="darkbtn" onclick="removeItem(${i})">Remove</button>
+ </div>`).join(""):`<div class="empty">Your cart is empty.</div>`;
+ document.getElementById("total").textContent="Total: Confirm prices with PLUG WENU";
+}
+
+function removeItem(i){
+ cart.splice(i,1);
+ updateCart();
+}
+
+function openCart(){
+ updateCart();
+ document.getElementById("cart").style.display="block";
+}
+function closeCart(){
+ document.getElementById("cart").style.display="none";
+}
+
+function sendWhatsApp(message){
+ window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(message),"_blank");
+}
+
+function orderOne(id){
+ const p=products.find(x=>x.id===id);
+ sendWhatsApp("Hello PLUG WENU. I am interested in: "+p.name+". Please share the exact model, specifications, photos, price and availability.");
+}
+
+function checkout(){
+ if(!cart.length){alert("Your cart is empty.");return;}
+ const items=cart.map(p=>"- "+p.name).join("\n");
+ sendWhatsApp("Hello PLUG WENU. I would like to order:\n"+items+"\nPlease confirm prices, availability, M-Pesa payment details and Nairobi delivery.");
 }
 
 renderCategories();
+render();
+updateCart();
 </script>
 </body>
 </html>
