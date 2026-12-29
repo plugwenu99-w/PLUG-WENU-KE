@@ -1,724 +1,286 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PLUG WENU | Modern Appliances & Electronics in Nairobi</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #0b0b0d;
-      --surface: #141418;
-      --surface-2: #1c1c22;
-      --border: #2a2a33;
-      --text: #f5f5f7;
-      --muted: #a1a1aa;
-      --gold: #f2c94c;
-      --gold-dark: #d4af37;
-      --green: #25d366;
-      --radius: 14px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      padding-bottom: 80px;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(11, 11, 13, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
-    }
-    .header-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .brand h1 { font-size: 1.25rem; font-weight: 800; color: var(--gold); letter-spacing: 0.5px; line-height: 1.1; }
-    .brand p { font-size: 0.65rem; color: var(--muted); letter-spacing: 0.8px; text-transform: uppercase; }
-    .cart-btn {
-      background: var(--gold);
-      color: #0b0b0d;
-      border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-    .cart-btn:hover { background: var(--gold-dark); }
-
-    .hero { max-width: 1200px; margin: 0 auto; padding: 20px 16px 10px; }
-    .hero-card {
-      background: linear-gradient(135deg, #1b1811 0%, #141418 60%, #1c1910 100%);
-      border: 1px solid rgba(242, 201, 76, 0.25);
-      border-radius: 18px;
-      padding: 22px 20px;
-    }
-    .hero-badge {
-      display: inline-block;
-      background: rgba(242, 201, 76, 0.15);
-      color: var(--gold);
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-      text-transform: uppercase;
-    }
-    .hero h2 { font-size: 1.45rem; font-weight: 800; margin-bottom: 6px; }
-    .hero p { color: var(--muted); font-size: 0.9rem; max-width: 620px; }
-
-    .controls { max-width: 1200px; margin: 0 auto; padding: 12px 16px 8px; display: flex; flex-direction: column; gap: 10px; }
-    .search-row { display: flex; gap: 8px; }
-    .search-input {
-      flex: 1;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 11px 14px;
-      border-radius: 12px;
-      font-size: 0.92rem;
-      outline: none;
-    }
-    .search-input:focus { border-color: var(--gold); }
-    .condition-select {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 0 12px;
-      border-radius: 12px;
-      font-size: 0.85rem;
-      outline: none;
-    }
-    .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
-    .chips::-webkit-scrollbar { display: none; }
-    .chip {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .chip.active, .chip:hover { background: var(--gold); color: #0b0b0d; border-color: var(--gold); }
-
-    .results-meta {
-      max-width: 1200px;
-      margin: 6px auto 0;
-      padding: 0 16px;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .grid {
-      max-width: 1200px;
-      margin: 10px auto 0;
-      padding: 0 16px;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-    @media (min-width: 768px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
-    @media (min-width: 1024px) { .grid { grid-template-columns: repeat(4, 1fr); gap: 18px; } }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-    .card:hover { border-color: rgba(242, 201, 76, 0.55); transform: translateY(-2px); }
-    .card-media {
-      position: relative;
-      height: 165px;
-      background: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      cursor: pointer;
-    }
-    .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
-    .card:hover .card-media img { transform: scale(1.05); }
-    .fallback-box {
-      width: 100%;
-      height: 100%;
-      background: radial-gradient(circle at top, #232018 0%, #141418 75%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: 2.8rem;
-    }
-    .badge-cond {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      font-size: 0.65rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: rgba(11, 11, 13, 0.88);
-      color: var(--gold);
-      border: 1px solid rgba(242, 201, 76, 0.4);
-      z-index: 2;
-    }
-    .card-body { padding: 12px; display: flex; flex-direction: column; flex: 1; gap: 4px; }
-    .card-cat { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
-    .card-title { font-size: 0.92rem; font-weight: 700; color: var(--text); line-height: 1.25; }
-    .card-price { font-size: 0.88rem; font-weight: 700; color: var(--gold); margin-top: 4px; }
-    .card-actions { margin-top: auto; padding-top: 10px; display: flex; gap: 6px; }
-    .btn-primary {
-      flex: 1;
-      background: var(--gold);
-      color: #0b0b0d;
-      border: none;
-      border-radius: 9px;
-      padding: 9px 10px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-primary:hover { background: var(--gold-dark); }
-    .btn-secondary {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 9px 10px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .load-more-wrap { max-width: 1200px; margin: 22px auto 0; padding: 0 16px; text-align: center; }
-    .btn-load-more {
-      background: var(--surface);
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      padding: 12px 24px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-    .btn-load-more:hover { background: var(--gold); color: #0b0b0d; }
-
-    .overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(4px);
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .overlay.open { display: flex; }
-    .modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      width: 100%;
-      max-width: 440px;
-      padding: 20px;
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-    .modal-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
-    .close-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .modal-img { width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin-bottom: 12px; background: #1c1c22; }
-    .spec-list { margin: 12px 0; padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      gap: 10px;
-    }
-    .qty-controls { display: flex; align-items: center; gap: 8px; }
-    .qty-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      cursor: pointer;
-      font-weight: 700;
-    }
-    .btn-wa {
-      width: 100%;
-      background: var(--green);
-      color: #0b0b0d;
-      border: none;
-      border-radius: 10px;
-      padding: 12px;
-      font-weight: 800;
-      font-size: 0.92rem;
-      cursor: pointer;
-      margin-top: 14px;
-    }
-    .empty-state { grid-column: 1 / -1; text-align: center; padding: 40px 16px; color: var(--muted); }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLUG WENU | Electronics & Home Appliances</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f5f8;color:#171923}
+header{background:#101827;color:white;padding:18px 5%;position:sticky;top:0;z-index:5}
+.logo{font-size:27px;font-weight:900;color:#ffb900}
+header p{font-size:12px;margin-top:5px;color:#ddd}
+.search{width:100%;padding:13px;border:0;border-radius:7px;margin-top:15px;font-size:15px}
+.hero{background:linear-gradient(120deg,#101827,#253e65);color:white;padding:45px 6%;text-align:center}
+.hero h1{font-size:32px;margin-bottom:12px}
+.hero p{margin-bottom:20px}
+.hero button,.buy{background:#ffb900;color:#111;border:0;padding:13px 22px;border-radius:6px;font-weight:bold;cursor:pointer}
+h2{padding:22px 5% 10px}
+.categories{display:flex;overflow-x:auto;gap:9px;padding:12px 5%}
+.categories button{white-space:nowrap;border:1px solid #ddd;background:white;padding:11px 16px;border-radius:20px;cursor:pointer}
+.categories button.active{background:#101827;color:white}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:15px 4%}
+.card{background:white;border-radius:9px;overflow:hidden;box-shadow:0 2px 8px #00000012;cursor:pointer}
+.card img{width:100%;height:155px;object-fit:cover;background:#eee}
+.card-content{padding:11px}
+.card h3{font-size:14px;margin-bottom:8px}
+.price{font-size:17px;font-weight:bold;color:#087b48;margin-bottom:8px}
+.tag{font-size:11px;background:#e8f7ed;color:#087b48;padding:5px 7px;border-radius:4px}
+.card button{width:100%;margin-top:10px;padding:10px;background:#101827;color:white;border:0;border-radius:5px}
+.details{display:none;position:fixed;inset:0;background:#000b;z-index:10;overflow:auto;padding:20px}
+.detail-box{background:white;max-width:480px;margin:20px auto;padding:18px;border-radius:12px}
+.detail-box img{width:100%;height:230px;object-fit:contain;background:#f4f4f4}
+.detail-box h2{padding:15px 0}
+.detail-box li{margin:10px 0}
+.close{float:right;border:0;background:#eee;padding:9px;cursor:pointer}
+.payment{background:#fff;padding:25px 6%;margin:20px 0;line-height:1.8}
+.payment h2{padding:0 0 12px}
+footer{background:#101827;color:white;text-align:center;padding:25px;line-height:2}
+@media(min-width:700px){
+.products{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card img{height:210px}
+.hero h1{font-size:45px}
+}
+</style>
 </head>
 <body>
 
-  <header>
-    <div class="header-inner">
-      <div class="brand">
-        <h1>PLUG WENU</h1>
-        <p>Your Trusted Online Marketplace</p>
-      </div>
-      <button class="cart-btn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
-    </div>
-  </header>
+<header>
+<div class="logo">PLUG WENU</div>
+<p>Your trusted electronics & home appliances marketplace</p>
+<input class="search" id="search" placeholder="Search phones, TVs, soundbars, fridges..." oninput="render()">
+</header>
 
-  <section class="hero">
-    <div class="hero-card">
-      <span class="hero-badge">Nairobi & Countrywide Delivery</span>
-      <h2>Modern Electrical Appliances & Electronics</h2>
-      <p>Brand new and clean second-hand LG, Sony &amp; Hisense soundbars, TCL Smart TVs, fridges, cookers, laptops &amp; phones. Tap any product to view specs or order on WhatsApp.</p>
-    </div>
-  </section>
+<section class="hero">
+<h1>WELCOME TO PLUG WENU</h1>
+<p>Shop electronics and home appliances at amazing prices.</p>
+<p>Brand new & quality second-hand products.</p>
+<button onclick="document.getElementById('shop').scrollIntoView()">SHOP NOW</button>
+</section>
 
-  <section class="controls">
-    <div class="search-row">
-      <input type="text" id="searchInput" class="search-input" placeholder="Search LG, Sony, Hisense, TCL TV, fridge..." oninput="resetAndRender()" />
-      <select id="conditionFilter" class="condition-select" onchange="resetAndRender()">
-        <option value="All">All Conditions</option>
-        <option value="Brand New">Brand New</option>
-        <option value="Second-Hand">Second-Hand</option>
-      </select>
-    </div>
-    <div class="chips" id="categoryChips"></div>
-  </section>
+<h2 id="shop">Shop by Category</h2>
+<div class="categories" id="categories"></div>
 
-  <div class="results-meta" id="resultsMeta">Loading products...</div>
-  <main class="grid" id="productGrid"></main>
+<h2>Explore Our Products</h2>
+<div class="products" id="products"></div>
 
-  <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
-    <button class="btn-load-more" id="loadMoreBtn" onclick="loadMore()">Load More</button>
-  </div>
+<div class="details" id="details" onclick="if(event.target===this)closeDetails()">
+<div class="detail-box">
+<button class="close" onclick="closeDetails()">CLOSE ✕</button>
+<div id="detailContent"></div>
+</div>
+</div>
 
-  <div class="overlay" id="productModal" onclick="if(event.target===this) closeModal('productModal')">
-    <div class="modal" id="productModalContent"></div>
-  </div>
+<section class="payment">
+<h2>HOW TO ORDER</h2>
+1. Browse and select your product.<br>
+2. Tap the product to view specifications.<br>
+3. Contact us through WhatsApp to confirm availability and price.<br>
+4. Make payment through M-Pesa after confirmation.<br>
+5. We arrange delivery across Nairobi.
+<h2 style="margin-top:20px">M-PESA PAYMENT</h2>
+Paybill or Till details: To be confirmed with PLUG WENU.<br>
+Always confirm payment details with us before paying.
+</section>
 
-  <div class="overlay" id="cartModal" onclick="if(event.target===this) closeModal('cartModal')">
-    <div class="modal">
-      <div class="modal-header">
-        <h3>Your Order Cart</h3>
-        <button class="close-btn" onclick="closeModal('cartModal')">✕</button>
-      </div>
-      <div id="cartItems"></div>
-      <button class="btn-wa" id="checkoutBtn" onclick="checkoutWhatsApp()">Send Order via WhatsApp</button>
-    </div>
-  </div>
+<footer>
+<h2 style="color:#ffb900">PLUG WENU</h2>
+Quality electronics. Affordable prices. Trusted service.<br>
+Delivery across Nairobi.<br>
+© 2026 PLUG WENU. All rights reserved.
+</footer>
 
-  <script>
-    // Replace with your real WhatsApp number (format: 2547XXXXXXXX)
-    const WHATSAPP_NUMBER = "254700000000";
-    const PAGE_SIZE = 20;
+<script>
+const categories=[
+"All Products","Phones","TVs","Soundbars","Home Theatres",
+"Fridges","Washing Machines","Microwaves","Cookers",
+"Water Dispensers","Kitchen Appliances"
+];
 
-    let PRODUCTS = [];
-    let activeCategory = "All";
-    let visibleCount = PAGE_SIZE;
-    let cart = [];
+const products=[
+{
+name:"Samsung Galaxy Smartphone",
+category:"Phones",brand:"Samsung",price:"Confirm price",
+condition:"Brand New",
+image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600",
+specs:["Android smartphone","Large touchscreen display","High-resolution camera","Long-lasting battery"]
+},
+{
+name:"iPhone Smartphone",
+category:"Phones",brand:"Apple",price:"Confirm price",
+condition:"Brand New",
+image:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600",
+specs:["Apple iPhone","iOS operating system","Advanced camera system","Face ID"]
+},
+{
+name:"LG Smart Television",
+category:"TVs",brand:"LG",price:"Confirm price",
+condition:"Brand New",
+image:"https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=600",
+specs:["LG Smart TV","4K models available","Smart TV applications","HDMI and USB connectivity"]
+},
+{
+name:"Samsung Smart Television",
+category:"TVs",brand:"Samsung",price:"Confirm price",
+condition:"Brand New",
+image:"https://images.unsplash.com/photo-1593784991095-a205069470b6?w=600",
+specs:["Samsung Smart TV","Crystal UHD and other ranges","Smart TV features","Multiple screen sizes"]
+},
+{
+name:"Sony Smart Television",
+category:"TVs",brand:"Sony",price:"Confirm price",
+condition:"Brand New",
+image:"https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=600",
+specs:["Sony television","4K models available","Google TV on selected models","HDR support on selected models"]
+},
+{
+name:"TCL Smart Television",
+category:"TVs",brand:"TCL",price:"Confirm price",
+condition:"Brand New",
+image:"https://images.unsplash.com/photo-1601944177325-f8867652837f?w=600",
+specs:["TCL Smart TV","Google TV on selected models","4K options available","Multiple screen sizes"]
+},
+{
+name:"Hisense Smart Television",
+category:"TVs",brand:"Hisense",price:"Confirm price",
+condition:"Brand New",
+image:"https://images.unsplash.com/photo-1461151304267-38535e780c79?w=600",
+specs:["Hisense Smart TV","4K options available","VIDAA or Google TV depending on model","HDR on selected models"]
+},
+{
+name:"LG Soundbar",
+category:"Soundbars",brand:"LG",price:"Confirm price",
+condition:"Brand New",
+image:"https://images.unsplash.com/photo-1545454675-3531b543be5d?w=600",
+specs:["LG soundbar","Bluetooth connectivity on selected models","Dolby Atmos on selected models","Wireless subwoofer on selected models"]
+},
+{
+name:"Sony Soundbar",
+category:"Soundbars",brand:"Sony",price:"Confirm price",
+condition:"Brand New",
+image:"https://images.unsplash.com/photo-1558537348-c0f8e733989d?w=600",
+specs:["Sony soundbar","Surround sound options","Bluetooth on selected models","Subwoofer options"]
+},
+{
+name:"Hisense Soundbar",
+category:"Soundbars",brand:"Hisense",price:"Confirm price",
+condition:"Brand New",
+image:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600",
+specs:["Hisense soundbar","Wireless connectivity on selected models","Enhanced TV audio","Subwoofer options"]
+},
+{
+name:"Home Theatre System",
+category:"Home Theatres",brand:"Various brands",price:"Confirm price",
+condition:"Brand New",
+image:"https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=600",
+specs:["Multi-speaker system","Powerful sound","Bluetooth on selected models","TV connectivity"]
+},
+{
+name:"Double Door Fridge",
+category:"Fridges",brand:"Various brands",price:"Confirm price",
+condition:"Brand New",
+image:"https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=600",
+specs:["Double door refrigerator","Freezer compartment","Adjustable shelves","Energy-efficient options"]
+},
+{
+name:"Front Load Washing Machine",
+category:"Washing Machines",brand:"Various brands",price:"Confirm price",
+condition:"Brand New",
+image:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=600",
+specs:["Automatic washing machine","Multiple wash programmes","Different capacities available","Spin cycle"]
+},
+{
+name:"Microwave Oven",
+category:"Microwaves",brand:"Various brands",price:"Confirm price",
+condition:"Brand New",
+image:"https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=600",
+specs:["Microwave oven","Multiple power settings","Defrost function","Different capacities available"]
+},
+{
+name:"Electric Cooker",
+category:"Cookers",brand:"Various brands",price:"Confirm price",
+condition:"Brand New",
+image:"https://images.unsplash.com/photo-1556911220-bff31c812dba?w=600",
+specs:["Electric cooker options","Multiple cooking functions","Oven options available","Different sizes"]
+},
+{
+name:"Water Dispenser",
+category:"Water Dispensers",brand:"Various brands",price:"Confirm price",
+condition:"Brand New",
+image:"https://images.unsplash.com/photo-1523362628745-0c100150b504?w=600",
+specs:["Hot and cold water options","Water bottle compatible","Different designs available"]
+},
+{
+name:"Kitchen Appliances",
+category:"Kitchen Appliances",brand:"Various brands",price:"Confirm price",
+condition:"Brand New",
+image:"https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=600",
+specs:["Kitchen electrical appliances","Various brands","Multiple designs and functions"]
+}
+];
 
-    async function loadCatalog() {
-      try {
-        const res = await fetch("./products.json", { cache: "no-store" });
-        if (!res.ok) throw new Error("Failed to load products.json");
-        PRODUCTS = await res.json();
-        renderChips();
-        renderProducts();
-      } catch (err) {
-        document.getElementById("resultsMeta").textContent = "Could not load products.json. Make sure it is in the same folder as index.html.";
-        document.getElementById("productGrid").innerHTML = `<div class="empty-state">Catalog unavailable right now.</div>`;
-      }
-    }
+let selected="All Products";
 
-    function renderChips() {
-      const categories = ["All", ...new Set(PRODUCTS.map(p => p.category))];
-      document.getElementById("categoryChips").innerHTML = categories.map(cat => `
-        <button class="chip ${cat === activeCategory ? 'active' : ''}" onclick="setCategory('${cat}')">${cat}</button>
-      `).join("");
-    }
+function makeCategories(){
+document.getElementById("categories").innerHTML=categories.map(c=>
+`<button class="${selected===c?'active':''}" onclick="selectCategory('${c}')">${c}</button>`
+).join("");
+}
 
-    function setCategory(cat) {
-      activeCategory = cat;
-      visibleCount = PAGE_SIZE;
-      renderChips();
-      renderProducts();
-    }
+function selectCategory(c){
+selected=c;
+makeCategories();
+render();
+}
 
-    function resetAndRender() {
-      visibleCount = PAGE_SIZE;
-      renderProducts();
-    }
+function render(){
+const search=document.getElementById("search").value.toLowerCase();
+const filtered=products.filter(p=>
+(selected==="All Products"||p.category===selected)&&
+(p.name+" "+p.brand+" "+p.category).toLowerCase().includes(search)
+);
 
-    function loadMore() {
-      visibleCount += PAGE_SIZE;
-      renderProducts();
-    }
+document.getElementById("products").innerHTML=filtered.map(p=>`
+<div class="card" onclick="showDetails(${products.indexOf(p)})">
+<img src="${p.image}" alt="${p.name}" onerror="this.style.visibility='hidden'">
+<div class="card-content">
+<h3>${p.name}</h3>
+<div class="price">${p.price}</div>
+<span class="tag">${p.condition}</span>
+<button>VIEW PRODUCT & SPECS</button>
+</div>
+</div>`).join("")||"<p>No products found.</p>";
+}
 
-    function renderProducts() {
-      const q = document.getElementById("searchInput").value.toLowerCase().trim();
-      const cond = document.getElementById("conditionFilter").value;
-      const filtered = PRODUCTS.filter(p => {
-        const matchCat = activeCategory === "All" || p.category === activeCategory;
-        const matchCond = cond === "All" || p.condition === cond;
-        const matchQ = p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
-        return matchCat && matchCond && matchQ;
-      });
+function showDetails(i){
+const p=products[i];
+document.getElementById("detailContent").innerHTML=`
+<img src="${p.image}" alt="${p.name}">
+<h2>${p.name}</h2>
+<p><b>Brand:</b> ${p.brand}</p>
+<p><b>Category:</b> ${p.category}</p>
+<p><b>Condition:</b> ${p.condition}</p>
+<p class="price">${p.price}</p>
+<h3>Product Specifications</h3>
+<ul>${p.specs.map(s=>`<li>${s}</li>`).join("")}</ul>
+<p style="margin-top:15px">Contact us to confirm the exact model, specifications, availability and price.</p>
+<button class="buy" style="margin-top:18px" onclick="order('${p.name.replace(/'/g,"")}')">ORDER ON WHATSAPP</button>`;
+document.getElementById("details").style.display="block";
+}
 
-      const shown = filtered.slice(0, visibleCount);
-      const meta = document.getElementById("resultsMeta");
-      const grid = document.getElementById("productGrid");
-      const loadMoreWrap = document.getElementById("loadMoreWrap");
-      const loadMoreBtn = document.getElementById("loadMoreBtn");
+function closeDetails(){
+document.getElementById("details").style.display="none";
+}
 
-      meta.textContent = `Showing ${shown.length} of ${filtered.length} product${filtered.length === 1 ? "" : "s"}`;
+function order(name){
+const phone="2547XXXXXXXX";
+const message=encodeURIComponent("Hello PLUG WENU, I am interested in "+name+". Please share availability and price.");
+window.open("https://wa.me/"+phone+"?text="+message,"_blank");
+}
 
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="empty-state">No products match your search.</div>`;
-        loadMoreWrap.style.display = "none";
-        return;
-      }
-
-      grid.innerHTML = shown.map(p => `
-        <article class="card">
-          <div class="card-media" onclick="viewProduct(${p.id})">
-            <span class="badge-cond">${p.condition}</span>
-            <img src="${p.image}" alt="${p.name}" loading="lazy"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="fallback-box" style="display:none;">${p.icon || "📦"}</div>
-          </div>
-          <div class="card-body">
-            <div class="card-cat">${p.category}</div>
-            <h3 class="card-title">${p.name}</h3>
-            <div class="card-price">${p.price}</div>
-            <div class="card-actions">
-              <button class="btn-primary" onclick="viewProduct(${p.id})">View</button>
-              <button class="btn-secondary" onclick="addToCart(${p.id})">+ Cart</button>
-            </div>
-          </div>
-        </article>
-      `).join("");
-
-      if (filtered.length > visibleCount) {
-        loadMoreWrap.style.display = "block";
-        loadMoreBtn.textContent = `Load More (${filtered.length - visibleCount} remaining)`;
-      } else {
-        loadMoreWrap.style.display = "none";
-      }
-    }
-
-    function viewProduct(id) {
-      const p = PRODUCTS.find(x => x.id === id);
-      if (!p) return;
-      document.getElementById("productModalContent").innerHTML = `
-        <div class="modal-header">
-          <div>
-            <div class="card-cat">${p.category} • ${p.condition}</div>
-            <h3 style="margin-top:2px;">${p.name}</h3>
-          </div>
-          <button class="close-btn" onclick="closeModal('productModal')">✕</button>
-        </div>
-        <img class="modal-img" src="${p.image}" alt="${p.name}" onerror="this.style.display='none'" />
-        <div style="color:var(--gold); font-weight:700; margin-bottom:8px;">${p.price}</div>
-        <ul class="spec-list">${(p.specs || []).map(s => `<li>${s}</li>`).join("")}</ul>
-        <button class="btn-primary" style="width:100%; padding:11px; margin-bottom:8px;" onclick="addToCart(${p.id}); closeModal('productModal');">Add to Cart</button>
-        <button class="btn-wa" style="margin-top:0;" onclick="askSingleWhatsApp(${p.id})">Ask Price on WhatsApp</button>
-      `;
-      document.getElementById("productModal").classList.add("open");
-    }
-
-    function addToCart(id) {
-      const existing = cart.find(item => item.id === id);
-      if (existing) existing.qty += 1;
-      else cart.push({ id, qty: 1 });
-      updateCartUI();
-    }
-
-    function changeQty(id, delta) {
-      const item = cart.find(x => x.id === id);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
-      updateCartUI();
-    }
-
-    function updateCartUI() {
-      const count = cart.reduce((sum, item) => sum + item.qty, 0);
-      document.getElementById("cartCount").textContent = count;
-      const container = document.getElementById("cartItems");
-      const btn = document.getElementById("checkoutBtn");
-
-      if (!cart.length) {
-        container.innerHTML = `<p style="color:var(--muted); padding:16px 0; text-align:center;">Your cart is empty.</p>`;
-        btn.style.display = "none";
-        return;
-      }
-
-      btn.style.display = "block";
-      container.innerHTML = cart.map(item => {
-        const p = PRODUCTS.find(x => x.id === item.id);
-        return `
-          <div class="cart-item">
-            <div>
-              <div style="font-weight:600; font-size:0.9rem;">${p.name}</div>
-              <div style="font-size:0.75rem; color:var(--muted);">${p.condition}</div>
-            </div>
-            <div class="qty-controls">
-              <button class="qty-btn" onclick="changeQty(${p.id}, -1)">-</button>
-              <span style="min-width:18px; text-align:center; font-size:0.85rem;">${item.qty}</span>
-              <button class="qty-btn" onclick="changeQty(${p.id}, 1)">+</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function openCart() { updateCartUI(); document.getElementById("cartModal").classList.add("open"); }
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-
-    function askSingleWhatsApp(id) {
-      const p = PRODUCTS.find(x => x.id === id);
-      const msg = `Hello PLUG WENU, I'd like today's price and availability for: *${p.name}* (${p.condition}).`;
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
-    }
-
-    function checkoutWhatsApp() {
-      if (!cart.length) return;
-      const lines = cart.map(item => {
-        const p = PRODUCTS.find(x => x.id === item.id);
-        return `• ${item.qty}x ${p.name} (${p.condition})`;
-      }).join("\n");
-      const msg = `Hello PLUG WENU, I would like to inquire/order:\n\n${lines}\n\nPlease share today's prices and delivery options.`;
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
-    }
-
-    loadCatalog();
-  </script>
+makeCategories();
+render();
+</script>
 </body>
 </html>
-[
-  {
-    "id": 101,
-    "name": "LG 1000W Soundbar System",
-    "category": "Soundbars",
-    "condition": "Brand New",
-    "price": "Ask for today's price",
-    "icon": "🔊",
-    "image": "https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=600&q=80",
-    "specs": [
-      "1000W powerful bass & clear vocals",
-      "Wireless subwoofer + Bluetooth, HDMI ARC, USB",
-      "Optional bundle: AirPods + 128GB SanDisk Flash Drive"
-    ]
-  },
-  {
-    "id": 102,
-    "name": "Sony 1000W Soundbar & Subwoofer",
-    "category": "Soundbars",
-    "condition": "Brand New",
-    "price": "Ask for today's price",
-    "icon": "🔊",
-    "image": "https://images.unsplash.com/photo-1558089687-f282ffcbc126?auto=format&fit=crop&w=600&q=80",
-    "specs": [
-      "Cinema-grade surround sound",
-      "Bluetooth, Optical, HDMI ARC & USB",
-      "Optional bundle: AirPods + 128GB SanDisk Flash Drive"
-    ]
-  },
-  {
-    "id": 103,
-    "name": "Hisense 1000W Soundbar",
-    "category": "Soundbars",
-    "condition": "Brand New",
-    "price": "Ask for today's price",
-    "icon": "🔊",
-    "image": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=600&q=80",
-    "specs": [
-      "Deep bass wireless subwoofer",
-      "Multiple EQ modes (Movie, Music, News)",
-      "Bluetooth, AUX, HDMI ARC & USB"
-    ]
-  },
-  {
-    "id": 104,
-    "name": "TCL 43\" Full HD / 4K Smart TV",
-    "category": "TCL TVs",
-    "condition": "Brand New",
-    "price": "Ask for today's price",
-    "icon": "📺",
-    "image": "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=600&q=80",
-    "specs": [
-      "Android / Google TV OS",
-      "Netflix, YouTube & Prime Video built-in",
-      "Frameless slim design with warranty"
-    ]
-  },
-  {
-    "id": 105,
-    "name": "TCL 55\" 4K UHD Smart TV",
-    "category": "TCL TVs",
-    "condition": "Brand New",
-    "price": "Ask for today's price",
-    "icon": "📺",
-    "image": "https://images.unsplash.com/photo-1567690187548-f07b1d7bf5a9?auto=format&fit=crop&w=600&q=80",
-    "specs": [
-      "4K HDR10 crystal-clear display",
-      "Dolby Audio & voice remote",
-      "Multiple HDMI & USB ports"
-    ]
-  },
-  {
-    "id": 106,
-    "name": "TCL 65\" 4K QLED Smart TV",
-    "category": "TCL TVs",
-    "condition": "Brand New",
-    "price": "Ask for today's price",
-    "icon": "📺",
-    "image": "https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=600&q=80",
-    "specs": [
-      "Vibrant QLED panel",
-      "120Hz smooth motion for sports & gaming",
-      "Google TV with built-in Chromecast"
-    ]
-  },
-  {
-    "id": 107,
-    "name": "Double-Door No-Frost Fridge",
-    "category": "Fridges",
-    "condition": "Brand New",
-    "price": "Ask for today's price",
-    "icon": "🧊",
-    "image": "https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=600&q=80",
-    "specs": [
-      "Energy-saving inverter compressor",
-      "Available in 200L–450L sizes",
-      "Tempered glass shelves"
-    ]
-  },
-  {
-    "id": 108,
-    "name": "Side-by-Side Inverter Fridge",
-    "category": "Fridges",
-    "condition": "Brand New",
-    "price": "Ask for today's price",
-    "icon": "🧊",
-    "image": "https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=600&q=80",
-    "specs": [
-      "Large family capacity (500L+)",
-      "Water & ice dispenser options",
-      "Digital touch temperature control"
-    ]
-  },
-  {
-    "id": 109,
-    "name": "Single-Door / Mini Fridge",
-    "category": "Fridges",
-    "condition": "Second-Hand",
-    "price": "Ask for today's price",
-    "icon": "🧊",
-    "image": "https://images.unsplash.com/photo-1536353284924-9220c464e262?auto=format&fit=crop&w=600&q=80",
-    "specs": [
-      "Compact 90L–180L capacity",
-      "Ideal for bedsitters & offices",
-      "Clean, tested & ready to use"
-    ]
-  },
-  {
-    "id": 1,
-    "name": "Smartphones",
-    "category": "Phones",
-    "condition": "Brand New",
-    "price": "Ask for today's price",
-    "icon": "📱",
-    "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80",
-    "specs": ["Latest models available", "Warranty included", "Fast Nairobi delivery"]
-  },
-  {
-    "id": 4,
-    "name": "HP Laptops",
-    "category": "Laptops",
-    "condition": "Second-Hand",
-    "price": "Ask for today's price",
-    "icon": "💻",
-    "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=600&q=80",
-    "specs": ["Core i5 / i7 options", "8GB–16GB RAM, SSD storage", "Clean ex-UK condition"]
-  },
-  {
-    "id": 9,
-    "name": "Deep Freezers",
-    "category": "Kitchen",
-    "condition": "Brand New",
-    "price": "Ask for today's price",
-    "icon": "❄️",
-    "image": "https://images.unsplash.com/photo-1586208958839-06c17cacdf08?auto=format&fit=crop&w=600&q=80",
-    "specs": ["Fast freezing chest freezers", "Ideal for home & business", "Low power consumption"]
-  },
-  {
-    "id": 10,
-    "name": "Cookers (Gas & Electric)",
-    "category": "Kitchen",
-    "condition": "Brand New",
-    "price": "Ask for today's price",
-    "icon": "🔥",
-    "image": "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=600&q=80",
-    "specs": ["3 Gas + 1 Electric / All Gas", "Built-in oven & grill", "Auto-ignition"]
-  },
-  {
-    "id": 11,
-    "name": "Gas Equipment & Cylinders",
-    "category": "Kitchen",
-    "condition": "Brand New",
-    "price": "Ask for today's price",
-    "icon": "🛢️",
-    "image": "https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=600&q=80",
-    "specs": ["6kg & 13kg complete sets", "Regulators, hoses & burners", "Safety tested"]
-  },
-  {
-    "id": 13,
-    "name": "Washing Machines",
-    "category": "Home",
-    "condition": "Brand New",
-    "price": "Ask for today's price",
-    "icon": "🧺",
-    "image": "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=600&q=80",
-    "specs": ["Front & top load options", "6kg to 12kg capacity", "Water & power efficient"]
-  }
-]
