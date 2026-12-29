@@ -4,169 +4,339 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PLUG WENU | Online Marketplace Kenya</title>
+<title>PLUG WENU | Shop Smart</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f5f7;color:#171717}
-header{background:#101820;color:white;padding:18px 15px}
-.brand{font-size:27px;font-weight:900;color:#ffb800}
-header p{margin:5px 0;font-size:13px}
-.top{display:flex;justify-content:space-between;align-items:center}
-.cart{background:#ffb800;color:#111;padding:10px;border-radius:8px;font-weight:bold}
-.search{width:100%;padding:14px;border:0;border-radius:8px;margin-top:15px;font-size:15px}
-.hero{margin:15px;padding:25px 18px;border-radius:12px;background:linear-gradient(120deg,#111827,#263b55);color:white}
-.hero h1{font-size:27px;margin:0 0 10px}
-.hero strong{color:#ffb800}
-.hero button,.buy{background:#ffb800;color:#111;border:0;padding:12px 18px;border-radius:7px;font-weight:bold}
-.categories{display:flex;overflow-x:auto;gap:9px;padding:12px}
-.categories button{white-space:nowrap;border:1px solid #ddd;background:white;padding:11px;border-radius:20px}
-h2{margin:18px 14px}
-.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px}
-.product{background:white;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px #0001}
-.product img{width:100%;height:145px;object-fit:contain;background:white}
-.info{padding:10px}
-.info h3{font-size:14px;margin:3px 0 8px}
+body{margin:0;background:#f5f6fa;color:#171923;font-family:Arial,sans-serif}
+header{background:#101827;color:white;padding:18px 4%;position:sticky;top:0;z-index:10}
+.brand{font-size:27px;font-weight:900;color:#ffc928}
+header p{margin:5px 0;font-size:12px}
+nav{display:flex;gap:9px;overflow-x:auto;padding:12px 3%;background:white}
+nav button,.filter{border:0;border-radius:20px;padding:10px 15px;background:#edf0f5;white-space:nowrap}
+nav button.active,.filter.active{background:#101827;color:white}
+.hero{padding:35px 6%;background:linear-gradient(120deg,#101827,#243e60);color:white}
+.hero h1{font-size:32px;margin:0 0 12px}
+.hero span{color:#ffc928}
+.hero p{line-height:1.6}
+.search{width:92%;margin:18px 4%;padding:14px;border:1px solid #ddd;border-radius:10px;font-size:16px}
+h2{padding:0 4%;margin-top:28px}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px 4%}
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 9px #00000010}
+.card img{width:100%;height:155px;object-fit:contain;background:#fff}
+.info{padding:12px}
+.info h3{font-size:15px;margin:5px 0}
 .info p{font-size:12px;color:#666}
-.price{font-size:16px;font-weight:bold;color:#087b46}
-.details{width:100%;padding:10px;margin-top:9px;background:#14283d;color:white;border:0;border-radius:6px}
-.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;overflow:auto;padding:20px}
-.modal-content{background:white;border-radius:12px;padding:17px;max-width:500px;margin:25px auto}
-.modal img{width:100%;height:220px;object-fit:contain}
+.price{font-size:17px;font-weight:bold;color:#087c48}
+.card button,.action{width:100%;padding:11px;background:#101827;color:white;border:0;border-radius:7px;margin-top:8px}
+.tag{font-size:10px;background:#fff1c2;padding:5px;border-radius:5px}
+section{scroll-margin-top:100px}
+footer{background:#101827;color:white;padding:25px 6%;margin-top:30px}
+footer a{color:#ffc928}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:30;overflow:auto;padding:20px}
+.modalbox{background:white;border-radius:14px;padding:20px;max-width:500px;margin:25px auto}
+.modalbox img{width:100%;max-height:250px;object-fit:contain}
 .close{float:right;font-size:25px;border:0;background:none}
-.modal li{margin:9px 0}
-.buy{width:100%;margin-top:15px;font-size:16px}
-footer{background:#101820;color:white;text-align:center;padding:25px;margin-top:25px}
-footer a{color:#ffb800}
-@media(min-width:700px){
-.products{grid-template-columns:repeat(4,minmax(0,1fr))}
-.product img{height:190px}
-.hero{padding:45px}
-}
+.small{font-size:12px;color:#666;line-height:1.7}
 </style>
 </head>
 <body>
 
 <header>
-<div class="top">
-<div>
 <div class="brand">PLUG WENU</div>
-<p>Your Trusted Online Marketplace</p>
-</div>
-<div class="cart">Cart: <span id="cartCount">0</span></div>
-</div>
-<input class="search" id="search" placeholder="Search phones, TVs, soundbars, appliances..." oninput="render()">
+<p>YOUR TRUSTED ONLINE MARKETPLACE</p>
+<p>New & Second-hand Electronics | Nairobi & Beyond</p>
 </header>
 
-<section class="hero">
-<h1>WELCOME TO <strong>PLUG WENU</strong></h1>
-<p>Discover amazing electronics and home appliances at great prices.</p>
-<p>Brand new & second hand products available.</p>
-<button onclick="document.getElementById('catalogue').scrollIntoView()">SHOP NOW</button>
-</section>
+<div class="hero">
+<h1>SHOP SMARTER.<br><span>LIVE BETTER.</span></h1>
+<p>Discover genuine electronics, entertainment systems and home appliances at competitive prices.</p>
+<strong>Welcome to PLUG WENU!</strong>
+</div>
 
-<div class="categories" id="categories"></div>
+<input class="search" id="search" placeholder="Search phones, TVs, soundbars..." oninput="render()">
 
-<h2 id="catalogue">Explore Our Products</h2>
+<nav id="nav">
+<button class="active" onclick="category('All',this)">All Products</button>
+<button onclick="category('Phones',this)">Phones</button>
+<button onclick="category('TVs',this)">TVs</button>
+<button onclick="category('Soundbars',this)">Soundbars</button>
+<button onclick="category('Home Theatre',this)">Home Theatre</button>
+<button onclick="category('Fridges',this)">Fridges</button>
+<button onclick="category('Kitchen',this)">Kitchen</button>
+<button onclick="category('Laundry',this)">Laundry</button>
+<button onclick="category('Laptops',this)">Laptops</button>
+<button onclick="category('Accessories',this)">Accessories</button>
+</nav>
+
+<h2 id="heading">Explore Our Products</h2>
 <div class="products" id="products"></div>
 
-<div class="modal" id="modal">
-<div class="modal-content">
-<button class="close" onclick="closeModal()">×</button>
-<div id="modalBody"></div>
+<div id="details" class="modal">
+<div class="modalbox">
+<button class="close" onclick="closeDetails()">×</button>
+<div id="detailContent"></div>
 </div>
 </div>
+
+<section style="padding:25px 6%;background:white">
+<h2>Why Shop With PLUG WENU?</h2>
+<p>✓ Brand new and second-hand options</p>
+<p>✓ Product specifications before purchase</p>
+<p>✓ Convenient M-Pesa payment arrangements</p>
+<p>✓ Delivery arranged across Nairobi</p>
+<p>✓ Customer support through WhatsApp</p>
+</section>
+
+<section style="padding:25px 6%">
+<h2>How to Order</h2>
+<p>1. Browse and select your product.</p>
+<p>2. Tap to view its specifications.</p>
+<p>3. Contact us to confirm availability and price.</p>
+<p>4. Receive M-Pesa payment instructions.</p>
+<p>5. We arrange delivery.</p>
+</section>
 
 <footer>
 <h2>PLUG WENU</h2>
-<p>Quality Electronics. Great Deals. Reliable Delivery.</p>
-<p>Serving customers across Nairobi, Kenya.</p>
-<p>Payment through M-Pesa before delivery.</p>
+<p>Your electronics and home appliances marketplace.</p>
+<p>Serving Nairobi and surrounding areas.</p>
+<p>Payments: M-Pesa</p>
 <p>Contact us through WhatsApp to order.</p>
+<p>© 2026 PLUG WENU. All rights reserved.</p>
 </footer>
 
 <script>
-const products=[
-["Samsung Galaxy S25 Ultra","Phones","https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600","Android smartphone","6.9-inch display, premium camera, 5G connectivity, 256GB storage."],
-["iPhone 17 Pro Max","Phones","https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600","Apple smartphone","Large OLED display, advanced camera system, premium performance."],
-["Samsung Galaxy A56","Phones","https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600","Android smartphone","AMOLED display, 5G, multi-camera system."],
-["Tecno Camon Series","Phones","https://images.unsplash.com/photo-1605236453806-6ff36851218e?w=600","Android smartphone","Large display, AI camera, fast charging."],
-["LG Smart TV","TVs","https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=600","4K Smart television","4K UHD, webOS smart platform, HDMI and USB."],
-["Samsung QLED TV","TVs","https://images.unsplash.com/photo-1461151304267-38535e780c79?w=600","QLED television","Quantum Dot display, smart TV features, 4K resolution."],
-["Sony Bravia TV","TVs","https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=600","Sony television","Smart TV, high resolution, immersive sound."],
-["Hisense Smart TV","TVs","https://images.unsplash.com/photo-1593784991095-a205069470b6?w=600","Smart television","4K display, smart features, HDMI connectivity."],
-["LG Dolby Atmos Soundbar","Soundbars","https://images.unsplash.com/photo-1545454675-3531b543be5d?w=600","LG soundbar","Dolby Atmos models, wireless subwoofer options, HDMI eARC."],
-["Sony HT Soundbar","Soundbars","https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600","Sony soundbar","Immersive surround sound, Bluetooth, HDMI ARC."],
-["Hisense AX Soundbar","Soundbars","https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=600","Hisense soundbar","Surround sound, wireless connectivity, subwoofer options."],
-["Home Theatre System","Home Theatres","https://images.unsplash.com/photo-1558537348-c0f8e733989d?w=600","Surround sound system","Multiple speakers, deep bass and immersive audio."],
-["Double Door Fridge","Fridges","https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=600","Refrigerator","Large storage, freezer compartment, energy efficient options."],
-["Modern Microwave","Microwaves","https://images.unsplash.com/photo-1585659722983-3a675dabf23d?w=600","Microwave oven","Digital controls, heating and defrost functions."],
-["Electric Cooker","Cookers","https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=600","Kitchen cooker","Modern cooking features, multiple cooking zones."],
-["Water Dispenser","Water Dispensers","https://images.unsplash.com/photo-1606168094336-48f205276929?w=600","Hot and cold dispenser","Hot and cold water functions, convenient dispensing."],
-["Front Load Washing Machine","Washing Machines","https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=600","Automatic washer","Multiple wash programs, modern drum design."],
-["Laptop Computer","Laptops","https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600","Laptop","Modern processor options, SSD storage, HD display."],
-["Wireless Headphones","Accessories","https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600","Wireless audio","Bluetooth connectivity, comfortable design."]
+const WHATSAPP_NUMBER = "2547XXXXXXXX";
+
+const products = [
+{
+name:"Samsung Galaxy Smartphone",
+category:"Phones",
+brand:"Samsung",
+model:"Galaxy Series",
+price:"Contact for price",
+condition:"New / Second-hand",
+image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600",
+spec:"Android smartphone. Multiple models and storage capacities available."
+},
+{
+name:"Apple iPhone",
+category:"Phones",
+brand:"Apple",
+model:"iPhone Series",
+price:"Contact for price",
+condition:"New / Second-hand",
+image:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600",
+spec:"Genuine iPhone models. Confirm model, storage and condition before ordering."
+},
+{
+name:"LG Smart Television",
+category:"TVs",
+brand:"LG",
+model:"Smart TV Series",
+price:"Contact for price",
+condition:"New",
+image:"https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=600",
+spec:"Smart television options. Screen sizes and resolution vary by model."
+},
+{
+name:"Hisense Smart Television",
+category:"TVs",
+brand:"Hisense",
+model:"Smart TV Series",
+price:"Contact for price",
+condition:"New",
+image:"https://images.unsplash.com/photo-1593784991095-a205069470b6?w=600",
+spec:"Smart TV options. Confirm exact screen size, resolution and operating system."
+},
+{
+name:"Hisense AX5100Q Soundbar",
+category:"Soundbars",
+brand:"Hisense",
+model:"AX5100Q",
+price:"Contact for price",
+condition:"New",
+image:"https://cdn.zuricart.co.ke/product/Hisense-soundbar-ax5100q.webp",
+spec:"5.1 channel, 580W, Dolby Atmos, DTS:X, wireless subwoofer, rear surround speakers, HDMI eARC and Bluetooth."
+},
+{
+name:"LG S90TY Soundbar",
+category:"Soundbars",
+brand:"LG",
+model:"S90TY",
+price:"Contact for price",
+condition:"New",
+image:"https://www.lg.com/africa/audio/lg-s90ty",
+spec:"5.1.3 channel, 570W, Dolby Atmos, DTS:X, triple up-firing speakers and Room Calibration Pro. Official product photo and details: https://www.lg.com/africa/audio/lg-s90ty"
+},
+{
+name:"Sony BRAVIA Theatre Bar 6",
+category:"Soundbars",
+brand:"Sony",
+model:"HT-B600",
+price:"Contact for price",
+condition:"New",
+image:"https://sony.scene7.com/is/image/sonyglobalsolutions/HAVFY25_CG1_Overview_Sound_M?$largeImageMobile$=&fmt=png-alpha",
+spec:"3.1.2 channel, Dolby Atmos, DTS:X, up-firing speakers, centre speaker and wireless subwoofer."
+},
+{
+name:"TCL Q85H Pro Soundbar",
+category:"Soundbars",
+brand:"TCL",
+model:"Q85H Pro",
+price:"Contact for price",
+condition:"New",
+image:"https://www.tcl.com/eastafrica/en/soundbars/q85h-pro",
+spec:"7.1.4 channel, up to 860W peak system power, Dolby Atmos, DTS:X, wireless subwoofer and HDMI 2.1. Official details: https://www.tcl.com/eastafrica/en/soundbars/q85h-pro"
+},
+{
+name:"Samsung Soundbar",
+category:"Soundbars",
+brand:"Samsung",
+model:"Q-Series",
+price:"Contact for price",
+condition:"New",
+image:"https://images.unsplash.com/photo-1545454675-3531b543be5d?w=600",
+spec:"Samsung Q-Series options. Confirm exact model, channel configuration and power before ordering."
+},
+{
+name:"Home Theatre Systems",
+category:"Home Theatre",
+brand:"Multiple brands",
+model:"Various models",
+price:"Contact for price",
+condition:"New / Second-hand",
+image:"https://images.unsplash.com/photo-1593078166038-9d9e1b4a3a35?w=600",
+spec:"Home theatre systems, subwoofers and surround speakers. Confirm exact model and specifications."
+},
+{
+name:"Double Door Refrigerator",
+category:"Fridges",
+brand:"Multiple brands",
+model:"Various models",
+price:"Contact for price",
+condition:"New / Second-hand",
+image:"https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=600",
+spec:"Different capacities, energy ratings and refrigerator styles available."
+},
+{
+name:"Microwave Oven",
+category:"Kitchen",
+brand:"Multiple brands",
+model:"Various models",
+price:"Contact for price",
+condition:"New / Second-hand",
+image:"https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=600",
+spec:"Solo, grill and convection microwave options. Confirm capacity and wattage."
+},
+{
+name:"Modern Cooker",
+category:"Kitchen",
+brand:"Multiple brands",
+model:"Various models",
+price:"Contact for price",
+condition:"New / Second-hand",
+image:"https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=600",
+spec:"Gas, electric and combination cookers. Confirm burners and oven capacity."
+},
+{
+name:"Water Dispenser",
+category:"Kitchen",
+brand:"Multiple brands",
+model:"Various models",
+price:"Contact for price",
+condition:"New / Second-hand",
+image:"https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=600",
+spec:"Hot and cold water dispenser options."
+},
+{
+name:"Washing Machine",
+category:"Laundry",
+brand:"Multiple brands",
+model:"Various models",
+price:"Contact for price",
+condition:"New / Second-hand",
+image:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=600",
+spec:"Front-load and top-load models. Confirm capacity and energy rating."
+},
+{
+name:"Laptop Computers",
+category:"Laptops",
+brand:"Multiple brands",
+model:"Various models",
+price:"Contact for price",
+condition:"New / Second-hand",
+image:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600",
+spec:"Different processors, RAM, storage and screen sizes available."
+},
+{
+name:"Phone Accessories",
+category:"Accessories",
+brand:"Multiple brands",
+model:"Various models",
+price:"Contact for price",
+condition:"New",
+image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600",
+spec:"Chargers, earphones, headphones, cables and other accessories."
+}
 ];
 
-const cats=["All","Phones","TVs","Soundbars","Home Theatres","Fridges","Microwaves","Cookers","Water Dispensers","Washing Machines","Laptops","Accessories"];
-let selected="All";
-let cart=0;
-
-function money(){return "Price on request";}
-
-function renderCategories(){
-document.getElementById("categories").innerHTML=cats.map(c=>
-`<button onclick="filter('${c}')">${c}</button>`).join("");
-}
+let selected = "All";
 
 function render(){
-let q=document.getElementById("search").value.toLowerCase();
-let list=products.map((p,i)=>({p,i})).filter(x=>
-(selected==="All"||x.p[1]===selected)&&
-(x.p[0]+" "+x.p[1]).toLowerCase().includes(q));
-document.getElementById("products").innerHTML=list.map(x=>`
-<div class="product">
-<img src="${x.p[2]}" alt="${x.p[0]}" loading="lazy" onerror="this.src='https://placehold.co/600x400?text=Product+Photo'">
-<div class="info">
-<h3>${x.p[0]}</h3>
-<p>${x.p[1]}</p>
-<div class="price">${money()}</div>
-<button class="details" onclick="showDetails(${x.i})">View specifications</button>
-</div>
-</div>`).join("")||"<p>No products found.</p>";
+ const query=document.getElementById("search").value.toLowerCase();
+ const list=products.filter(p=>
+ (selected==="All"||p.category===selected) &&
+ (p.name+" "+p.brand+" "+p.model).toLowerCase().includes(query)
+ );
+ document.getElementById("products").innerHTML=list.map(p=>`
+ <div class="card">
+ <img src="${p.image}" alt="${p.name}" onerror="this.onerror=null;this.src='https://placehold.co/500x350/f0f2f5/222?text='+encodeURIComponent('${p.brand} ${p.model}')">
+ <div class="info">
+ <span class="tag">${p.condition}</span>
+ <h3>${p.name}</h3>
+ <p>${p.brand} | ${p.model}</p>
+ <div class="price">${p.price}</div>
+ <button onclick="showDetails('${p.model}')">View Specifications</button>
+ </div>
+ </div>`).join("");
+ if(!list.length)document.getElementById("products").innerHTML="<p>No matching products found.</p>";
 }
 
-function filter(c){
-selected=c;
-render();
-document.getElementById("catalogue").scrollIntoView();
+function category(cat,btn){
+ selected=cat;
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ document.getElementById("heading").innerText=cat==="All"?"Explore Our Products":cat;
+ render();
 }
 
-function showDetails(i){
-let p=products[i];
-document.getElementById("modalBody").innerHTML=`
-<img src="${p[2]}" alt="${p[0]}">
-<h2>${p[0]}</h2>
-<p><b>Category:</b> ${p[1]}</p>
-<p><b>Brand:</b> ${p[0].split(" ")[0]}</p>
-<p><b>Condition:</b> Brand new / Second hand (confirm availability)</p>
-<p><b>Price:</b> Contact us for current price</p>
-<h3>Specifications</h3>
-<p>${p[4]}</p>
-<button class="buy" onclick="order(${i})">ORDER ON WHATSAPP</button>`;
-document.getElementById("modal").style.display="block";
+function showDetails(model){
+ const p=products.find(x=>x.model===model);
+ document.getElementById("detailContent").innerHTML=`
+ <h2>${p.name}</h2>
+ <img src="${p.image}" onerror="this.src='https://placehold.co/500x350?text=Product+photo'">
+ <p><b>Brand:</b> ${p.brand}</p>
+ <p><b>Model:</b> ${p.model}</p>
+ <p><b>Condition:</b> ${p.condition}</p>
+ <p><b>Price:</b> ${p.price}</p>
+ <h3>Specifications</h3>
+ <p>${p.spec}</p>
+ <p class="small">Please confirm actual availability, price, condition and warranty before making payment.</p>
+ <button class="action" onclick="order('${p.name}')">Order / Ask on WhatsApp</button>
+ `;
+ document.getElementById("details").style.display="block";
 }
 
-function closeModal(){
-document.getElementById("modal").style.display="none";
+function closeDetails(){
+ document.getElementById("details").style.display="none";
 }
 
-function order(i){
-let p=products[i];
-let message=encodeURIComponent("Hello PLUG WENU, I am interested in "+p[0]+". Please share price, availability and M-Pesa payment details.");
-window.open("https://wa.me/254700000000?text="+message,"_blank");
+function order(name){
+ const message=encodeURIComponent("Hello PLUG WENU, I am interested in "+name+". Please confirm availability, price and M-Pesa payment instructions.");
+ window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+message,"_blank");
 }
 
-renderCategories();
 render();
 </script>
 </body>
