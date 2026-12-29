@@ -4,62 +4,176 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PLUG WENU | Kenya Electronics Marketplace</title>
+<title>PLUG WENU | Online Shopping Kenya</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f3f5f8;color:#172438}
-header{background:#071b35;color:white;text-align:center;padding:24px 10px}
-.logo{font-size:32px;font-weight:900;letter-spacing:2px}
-.logo span{color:#f4b942}
-nav{background:#102b4b;padding:14px;text-align:center}
-nav a{color:white;text-decoration:none;margin:8px;font-size:13px;font-weight:bold}
-.hero{background:linear-gradient(120deg,#071b35,#126447);color:white;text-align:center;padding:40px 15px}
-.hero h1{font-size:30px}
-.hero p{line-height:1.7}
-.btn{display:inline-block;background:#078b50;color:white;padding:13px 20px;border-radius:8px;text-decoration:none;margin:7px}
-.gold{background:#f4b942;color:#071b35}
-.controls{display:flex;gap:10px;padding:18px 5%;flex-wrap:wrap}
-input,select{padding:13px;border:1px solid #ddd;border-radius:8px;flex:1;min-width:130px}
-section{padding:15px 5%}
-h2{color:#071b35}
-.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
-.cat{background:white;padding:15px 5px;text-align:center;border-radius:10px;font-weight:bold;font-size:13px;cursor:pointer}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
-.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 3px 12px #0001}
-.product-image{height:180px;background:#e8edf3}
-.product-image img{width:100%;height:100%;object-fit:contain}
-.info{padding:13px}
-.info h3{font-size:16px}
-.price{color:#078b50;font-weight:bold}
-.order{display:block;text-align:center;background:#078b50;color:white;text-decoration:none;padding:12px;border-radius:7px}
-footer{background:#071b35;color:white;text-align:center;padding:25px}
-@media(max-width:480px){
-.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.product-image{height:130px}
-.info{padding:9px}
-.info h3{font-size:13px}
-}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f5f7;color:#172033}
+header{background:#101827;color:white;text-align:center;padding:22px}
+header h1{color:#ffbd35;font-size:34px;margin:0}
+nav{background:#ffbd35;padding:14px;text-align:center}
+nav a{color:#111;text-decoration:none;font-weight:bold;margin:10px}
+.hero{background:#172033;color:white;text-align:center;padding:45px 15px}
+.hero h2{font-size:30px}
+.hero button,.order{background:#087b48;color:white;border:0;padding:13px 20px;border-radius:7px;font-weight:bold}
+.search{text-align:center;padding:15px}
+.search input{width:95%;max-width:500px;padding:14px;border:1px solid #ccc;border-radius:8px;font-size:16px}
+.categories{display:flex;gap:9px;overflow-x:auto;padding:12px}
+.categories button{white-space:nowrap;border:0;background:#fff;padding:13px;border-radius:8px;font-weight:bold}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px}
+.product{background:white;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px #ddd}
+.product img{width:100%;height:145px;object-fit:cover;background:#eee}
+.product h3{font-size:15px;padding:0 10px}
+.product p{padding:0 10px;color:#555;font-size:13px}
+.product button{width:100%;padding:13px;border:0;background:#087b48;color:white;font-weight:bold}
+.info{background:white;margin:15px;padding:20px;border-radius:10px;text-align:center;line-height:1.7}
+.green{background:#087b48;color:white}
+footer{background:#101827;color:white;text-align:center;padding:25px}
+@media(min-width:700px){.products{grid-template-columns:repeat(4,1fr)}.product img{height:190px}}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">PLUG <span>WENU</span></div>
-<p>Your Trusted Electronics & Home Appliances Marketplace</p>
-<p>NEW & SECOND-HAND | NAIROBI, KENYA</p>
+<h1>PLUG WENU</h1>
+<p>Your Plug for Quality Deals!</p>
+<p>Brand New & Second-Hand Products</p>
 </header>
+
 <nav>
-<a href="#home">HOME</a>
-<a href="#categories">CATEGORIES</a>
-<a href="#products">PRODUCTS</a>
-<a href="#about">ABOUT</a>
-<a href="#contact">CONTACT</a>
+<a href="#home">Home</a>
+<a href="#categories">Categories</a>
+<a href="#products">Products</a>
+<a href="#contact">Contact</a>
 </nav>
-<div class="hero" id="home">
-<h1>WELCOME TO PLUG WENU</h1>
-<p>Discover amazing electronics and household appliances.</p>
-<p>Brand New & Quality Second-Hand Products</p>
-<a class="btn gold" href="#products">SHOP NOW</a>
-<a class="btn" href="https://wa.me/254793279289">WHATSAPP US</a>
+
+<section class="hero" id="home">
+<h2>WELCOME TO PLUG WENU</h2>
+<p>Your trusted online marketplace for electronics and home appliances.</p>
+<p>Great deals. Quality products. Delivery across Nairobi.</p>
+<button onclick="document.getElementById('products').scrollIntoView()">SHOP NOW</button>
+</section>
+
+<div class="search">
+<input id="search" placeholder="Search for products..." oninput="showProducts()">
 </div>
+
+<h2 style="text-align:center" id="categories">SHOP BY CATEGORY</h2>
+<div class="categories" id="categoryButtons"></div>
+
+<h2 style="text-align:center" id="products">OUR PRODUCTS</h2>
+<div class="products" id="productList"></div>
+
+<div class="info green">
+<h2>M-PESA PAYMENT</h2>
+<p>Convenient M-Pesa payments before delivery.</p>
+<p>Contact us on WhatsApp for payment instructions and order confirmation.</p>
+<p>Always confirm payment details with PLUG WENU before sending money.</p>
+</div>
+
+<div class="info">
+<h2>DELIVERY</h2>
+<p>We arrange delivery across Nairobi.</p>
+<p>Brand new and second-hand items available.</p>
+</div>
+
+<div class="info" id="contact">
+<h2>CONTACT PLUG WENU</h2>
+<p>Ready to order? Chat with our sales team.</p>
+<button class="order" onclick="whatsapp('Hello PLUG WENU, I would like to make an enquiry.')">CHAT ON WHATSAPP</button>
+<p>WhatsApp: 0793279289</p>
+</div>
+
+<footer>
+<h2>PLUG WENU</h2>
+<p>Your Plug for Quality Deals!</p>
+<p>Online Shopping Across Nairobi, Kenya</p>
+<p>© 2026 PLUG WENU. All Rights Reserved.</p>
+</footer>
+
+<script>
+const phone="254793279289";
+
+function whatsapp(message){
+window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank");
+}
+
+const products=[
+["Smartphones","Phones","photo-1511707171634-5f897ff02aa9"],
+["Samsung Phones","Phones","photo-1598327105666-5b89351aff97"],
+["iPhones","Phones","photo-1592750475338-74b7b21085ab"],
+["Tecno Phones","Phones","photo-1511707171634-5f897ff02aa9"],
+["Infinix Phones","Phones","photo-1598327105666-5b89351aff97"],
+["Laptops","Computers","photo-1496181133206-80ce9b88a853"],
+["Desktop Computers","Computers","photo-1517336714731-489689fd1ca8"],
+["Tablets","Computers","photo-1544244015-0df4b3ffc6b0"],
+["Smart TVs","Televisions","photo-1593359677879-a4bb92f829d1"],
+["Samsung TVs","Televisions","photo-1593784991095-a205069470b6"],
+["LG TVs","Televisions","photo-1593359677879-a4bb92f829d1"],
+["TCL TVs","Televisions","photo-1593784991095-a205069470b6"],
+["Hisense TVs","Televisions","photo-1593359677879-a4bb92f829d1"],
+["Soundbars","Audio","photo-1545454675-3531b543be5d"],
+["Sony Soundbars","Audio","photo-1608043152269-423dbba4e7e1"],
+["LG Soundbars","Audio","photo-1545454675-3531b543be5d"],
+["Home Theatres","Audio","photo-1608043152269-423dbba4e7e1"],
+["Bluetooth Speakers","Audio","photo-1608043152269-423dbba4e7e1"],
+["Headphones","Audio","photo-1505740420928-5e560c06d30e"],
+["Refrigerators","Appliances","photo-1571175443880-49e1d25b2bc5"],
+["Double Door Fridges","Appliances","photo-1571175443880-49e1d25b2bc5"],
+["Microwaves","Kitchen","photo-1574269909862-7e1d70bb8078"],
+["Electric Cookers","Kitchen","photo-1586201375761-83865001e31c"],
+["Gas Cookers","Kitchen","photo-1556911220-e15b29be8c8f"],
+["Ovens","Kitchen","photo-1585238342024-78d387f4a707"],
+["Water Dispensers","Appliances","photo-1602143407151-7111542de6e8"],
+["Washing Machines","Appliances","photo-1626806787461-102c1bfaaea1"],
+["Blenders","Kitchen","photo-1570222094114-d054a817e56b"],
+["Air Fryers","Kitchen","photo-1626082927389-6cd097cdc6ec"],
+["Kettles","Kitchen","photo-1570831739435-6601aa3fa4fb"],
+["Rice Cookers","Kitchen","photo-1585515656973-5b6c0c9f0c9b"],
+["Coffee Makers","Kitchen","photo-1495474472287-4d71bcdd2085"],
+["Dishwashers","Appliances","photo-1556911220-e15b29be8c8f"],
+["Air Conditioners","Appliances","photo-1631545806609-3c7c9f1c8a0c"],
+["Smartwatches","Accessories","photo-1523275335684-37898b6baf30"],
+["Gaming Consoles","Gaming","photo-1486401899868-0e435ed85128"],
+["Cameras","Electronics","photo-1516035069371-29a1b244cc32"],
+["Chargers","Accessories","photo-1583863788434-e58a36330cf0"],
+["Power Banks","Accessories","photo-1609091839311-d5365f9ff1c5"],
+["Fans","Appliances","photo-1540518614846-7eded433c457"],
+["Irons","Appliances","photo-1484154218962-a197022b5858"],
+["Kitchen Appliances","Kitchen","photo-1556911220-e15b29be8c8f"]
+];
+
+const categories=["All","Phones","Computers","Televisions","Audio","Appliances","Kitchen","Accessories","Gaming","Electronics"];
+let selected="All";
+
+function makeCategoryButtons(){
+document.getElementById("categoryButtons").innerHTML=
+categories.map(c=>`<button onclick="chooseCategory('${c}')">${c}</button>`).join("");
+}
+
+function chooseCategory(c){
+selected=c;
+showProducts();
+}
+
+function showProducts(){
+const search=document.getElementById("search").value.toLowerCase();
+const filtered=products.filter(p=>
+(selected==="All"||p[1]===selected)&&p[0].toLowerCase().includes(search)
+);
+document.getElementById("productList").innerHTML=filtered.map(p=>`
+<div class="product">
+<img src="https://images.unsplash.com/${p[2]}?auto=format&fit=crop&w=500&q=80"
+alt="${p[0]}" loading="lazy"
+onerror="this.onerror=null;this.src='https://placehold.co/500x350?text=PLUG+WENU'">
+<h3>${p[0]}</h3>
+<p>${p[1]} | New & Second-Hand</p>
+<p>Price: Contact us</p>
+<button onclick="whatsapp('Hello PLUG WENU, I am interested in ${p[0]}. Please share available models, photos and prices.')">ORDER ON WHATSAPP</button>
+</div>`).join("")||"<p>No products found.</p>";
+}
+
+makeCategoryButtons();
+showProducts();
+</script>
 </body>
 </html>
