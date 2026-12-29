@@ -4,147 +4,296 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PLUG WENU | Electronics & Home Appliances</title>
+<title>PLUG WENU | Kenya Marketplace</title>
+<meta name="description" content="Shop electronics and home appliances in Nairobi, Kenya. New and second-hand products.">
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#172033}
-header{background:#071b38;color:white;padding:22px 15px;text-align:center}
-.logo{font-size:30px;font-weight:900;color:#f6bd43}
-header p{margin:7px 0}
-nav{background:#102c50;padding:12px;text-align:center}
-nav a{color:white;text-decoration:none;margin:8px;font-weight:bold}
-.hero{background:linear-gradient(120deg,#092449,#17619b);color:white;text-align:center;padding:40px 15px}
-.hero h1{font-size:30px}
-.hero button,.order,.pay{background:#f4b936;color:#10213a;border:0;padding:12px 17px;border-radius:7px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
-.controls{padding:18px;text-align:center}
-input,select{padding:12px;margin:5px;border:1px solid #ccc;border-radius:7px;width:90%;max-width:350px}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:15px;padding:15px}
-.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 3px 12px #0001;padding-bottom:15px}
-.card img{width:100%;height:155px;object-fit:cover;background:#eee}
-.card h3{font-size:16px;margin:10px}
-.card p{margin:8px 10px;font-size:13px}
-.price{color:#087b4b;font-weight:bold}
-.order{margin:8px 10px;font-size:13px}
-section.info{background:white;margin:18px;padding:22px;border-radius:12px}
-.info h2{color:#123b69}
-footer{background:#071b38;color:white;text-align:center;padding:25px}
-.whatsapp{position:fixed;bottom:18px;right:15px;background:#16b957;color:white;padding:14px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 3px 10px #0004}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f5f7;color:#172033}
+header{background:#101a30;color:white;text-align:center;padding:22px}
+.logo{font-size:34px;font-weight:900;color:#ffbd32;letter-spacing:2px}
+nav{background:#1d2c48;padding:14px;text-align:center}
+nav a{color:white;text-decoration:none;margin:0 10px;font-weight:bold}
+.hero{background:linear-gradient(120deg,#101a30,#344e78);color:white;text-align:center;padding:48px 15px}
+.hero h1{font-size:34px}
+.hero strong{color:#ffbd32}
+.search{width:90%;max-width:550px;padding:15px;border:0;border-radius:8px;font-size:16px}
+.section{padding:25px 5%}
+.section h2{text-align:center}
+.categories{display:flex;gap:8px;overflow-x:auto;padding:15px 0}
+.categories button{padding:11px 15px;border:1px solid #ddd;background:white;border-radius:20px;white-space:nowrap}
+.categories button.active{background:#152541;color:white}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:15px}
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 3px 12px #0001}
+.card img{width:100%;height:155px;object-fit:cover}
+.details{padding:12px}
+.card h3{font-size:15px;margin:5px 0}
+.card p{font-size:13px;color:#667}
+.price{font-weight:bold;color:#d98200}
+.tag{font-size:11px;background:#edf0f5;padding:5px;border-radius:5px}
+.order{display:block;background:#138b4c;color:white;text-align:center;text-decoration:none;padding:11px;border-radius:7px;margin-top:12px;font-weight:bold}
+.order:hover{background:#086b37}
+.about{background:#e9edf4;text-align:center;padding:35px 8%;line-height:1.7}
+footer{background:#101a30;color:white;text-align:center;padding:25px}
+.notice{text-align:center;background:#fff1d0;padding:12px;border-radius:8px;font-size:13px}
 </style>
 </head>
 <body>
 
 <header>
 <div class="logo">PLUG WENU</div>
-<p>Your Trusted Electronics & Home Appliances Marketplace</p>
-<p>Quality Deals | New & Second Hand</p>
+<p>Your Home. Your Electronics. Your Choice.</p>
+<p>NEW & SECOND-HAND PRODUCTS | NAIROBI, KENYA</p>
 </header>
 
 <nav>
 <a href="#home">Home</a>
-<a href="#products">Products</a>
-<a href="#payment">M-Pesa</a>
+<a href="#shop">Shop</a>
+<a href="#about">About</a>
 <a href="#contact">Contact</a>
 </nav>
 
-<div class="hero" id="home">
-<h1>WELCOME TO PLUG WENU</h1>
-<p>Phones, Electronics, Kitchen Appliances & Everything for Your Home.</p>
-<p>Shop conveniently across Nairobi.</p>
-<a class="hero button" href="#products">EXPLORE PRODUCTS</a>
-</div>
+<section class="hero" id="home">
+<h1>WELCOME TO <strong>PLUG WENU</strong></h1>
+<p>Everything Electronics & Home Appliances Under One Roof!</p>
+<p>Great Choices. Great Deals.</p>
+<input class="search" id="search" placeholder="Search phones, TVs, fridges, cookers..." oninput="renderProducts()">
+</section>
 
-<div class="controls">
-<input id="search" placeholder="Search for a product..." oninput="displayProducts()">
-<br>
-<select id="category" onchange="displayProducts()">
-<option value="All">All Categories</option>
-<option>Phones</option>
-<option>Televisions</option>
-<option>Sound Systems</option>
-<option>Computers</option>
-<option>Kitchen Appliances</option>
-<option>Home Appliances</option>
-<option>Accessories</option>
-<option>Gaming</option>
-</select>
-</div>
-
-<h2 style="text-align:center">OUR PRODUCTS</h2>
+<section class="section" id="shop">
+<h2>SHOP OUR COLLECTION</h2>
+<div class="notice">Brand new & second-hand products. Contact us to confirm availability, condition and price.</div>
+<div class="categories" id="categories"></div>
 <div class="products" id="products"></div>
-
-<section class="info" id="payment">
-<h2>M-PESA PAYMENT</h2>
-<p>We accept M-Pesa payments before delivery.</p>
-<h3>Payment Number: 0793 279 289</h3>
-<p>1. Contact us to confirm product availability and price.</p>
-<p>2. Confirm your order with us on WhatsApp.</p>
-<p>3. Make payment using the confirmed M-Pesa details.</p>
-<p>4. Share your payment confirmation with us.</p>
-<p>5. We arrange delivery.</p>
 </section>
 
-<section class="info">
-<h2>DELIVERY</h2>
-<p>We arrange delivery across Nairobi. Delivery charges and timing are confirmed before payment.</p>
+<section class="about" id="about">
+<h2>ABOUT PLUG WENU</h2>
+<p>PLUG WENU is your online marketplace for electronics and home appliances in Kenya.</p>
+<p>We connect customers with sellers offering quality new and second-hand products at competitive prices.</p>
+<p>We arrange delivery across Nairobi. Order conveniently through WhatsApp and receive M-Pesa payment instructions privately.</p>
 </section>
 
-<section class="info" id="contact">
-<h2>SELL WITH PLUG WENU</h2>
-<p>Have brand new or second-hand electronics and appliances?</p>
-<p>Send us your product pictures and details. We can help you reach customers.</p>
-<a class="order" href="https://wa.me/254793279289?text=Hello%20PLUG%20WENU,%20I%20want%20to%20list%20my%20product.">LIST YOUR PRODUCT</a>
-<h2>CONTACT US</h2>
-<p>WhatsApp: 0793 279 289</p>
+<section class="section" id="contact">
+<h2>HOW TO ORDER</h2>
+<p style="text-align:center;line-height:2">
+1. Select your product.<br>
+2. Tap ORDER VIA WHATSAPP.<br>
+3. Confirm availability and price.<br>
+4. Receive private M-Pesa payment instructions.<br>
+5. Pay and send your transaction confirmation.<br>
+6. We arrange delivery!
+</p>
 </section>
 
 <footer>
-<h2>PLUG WENU</h2>
-<p>Your Home of Great Deals.</p>
-<p>© 2026 PLUG WENU. All Rights Reserved.</p>
+<h2 style="color:#ffbd32">PLUG WENU</h2>
+<p>Electronics & Home Appliances Marketplace</p>
+<p>Serving Nairobi, Kenya</p>
+<p>© 2026 PLUG WENU</p>
 </footer>
 
-<a class="whatsapp" href="https://wa.me/254793279289">WhatsApp Us</a>
-
 <script>
-const products = [
-{name:"Smartphones",cat:"Phones",desc:"Brand new and second-hand phones",img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"},
-{name:"iPhones",cat:"Phones",desc:"Various iPhone models",img:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500"},
-{name:"Samsung Phones",cat:"Phones",desc:"Samsung smartphones",img:"https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=500"},
-{name:"Android Phones",cat:"Phones",desc:"Different Android brands",img:"https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500"},
-{name:"Smart TVs",cat:"Televisions",desc:"Modern television sets",img:"https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=500"},
-{name:"Home Theatres",cat:"Sound Systems",desc:"Powerful home entertainment",img:"https://images.unsplash.com/photo-1545454675-3531b543be5d?w=500"},
-{name:"Sound Bars",cat:"Sound Systems",desc:"Quality sound bars",img:"https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=500"},
-{name:"Laptops",cat:"Computers",desc:"Work and entertainment laptops",img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500"},
-{name:"Desktops",cat:"Computers",desc:"Desktop computers and monitors",img:"https://images.unsplash.com/photo-1587831990711-23ca6441447b?w=500"},
-{name:"Fridges",cat:"Home Appliances",desc:"Refrigerators and freezers",img:"https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=500"},
-{name:"Washing Machines",cat:"Home Appliances",desc:"Automatic washing machines",img:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=500"},
-{name:"Microwaves",cat:"Kitchen Appliances",desc:"Kitchen microwave ovens",img:"https://images.unsplash.com/photo-1585659722983-3a675dabf23d?w=500"},
-{name:"Cookers",cat:"Kitchen Appliances",desc:"Electric and gas cookers",img:"https://images.unsplash.com/photo-1556911220-bff31c812dba?w=500"},
-{name:"Blenders",cat:"Kitchen Appliances",desc:"Blenders and food processors",img:"https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=500"},
-{name:"Electric Kettles",cat:"Kitchen Appliances",desc:"Kitchen kettles",img:"https://images.unsplash.com/photo-1594213114663-d94db9b171e4?w=500"},
-{name:"Headphones",cat:"Accessories",desc:"Wireless and wired headphones",img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"},
-{name:"Smart Watches",cat:"Accessories",desc:"Smart watches and fitness bands",img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"},
-{name:"Gaming Consoles",cat:"Gaming",desc:"Gaming consoles and accessories",img:"https://images.unsplash.com/photo-1486401899868-0e435ed85128?w=500"},
-{name:"Cameras",cat:"Accessories",desc:"Digital cameras and accessories",img:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500"}
+
+// KEEP YOUR EXISTING WHATSAPP CONTACT NUMBER HERE.
+// Use country format, e.g. 2547XXXXXXXX.
+// Do not put your M-Pesa number here.
+
+const WHATSAPP_NUMBER = "2547XXXXXXXX";
+
+const categories = [
+"All Products",
+"TVs",
+"Soundbars & Home Theatre",
+"Fridges & Freezers",
+"Microwaves",
+"Cookers & Ovens",
+"Water Dispensers",
+"Washing Machines",
+"Phones",
+"Laptops & Tablets",
+"Kitchen Appliances",
+"Fans & Air Conditioners",
+"Other Appliances"
 ];
 
-function displayProducts(){
-const search=document.getElementById("search").value.toLowerCase();
-const category=document.getElementById("category").value;
-const filtered=products.filter(p=>
-p.name.toLowerCase().includes(search) &&
-(category==="All" || p.cat===category)
-);
-document.getElementById("products").innerHTML=filtered.map(p=>`
-<div class="card">
-<img src="${p.img}" alt="${p.name}" loading="lazy">
-<h3>${p.name}</h3>
-<p>${p.desc}</p>
-<p class="price">Contact for price</p>
-<a class="order" href="https://wa.me/254793279289?text=${encodeURIComponent("Hello PLUG WENU, I am interested in "+p.name+". Please share the available options and price.")}">ORDER ON WHATSAPP</a>
-</div>`).join("") || "<p>No products found.</p>";
+const products = [
+["Samsung Smart TVs","TVs","Samsung"],
+["LG Smart TVs","TVs","LG"],
+["TCL Android TVs","TVs","TCL"],
+["Sony Bravia TVs","TVs","Sony"],
+["Hisense Smart TVs","TVs","Hisense"],
+["Skyworth TVs","TVs","Skyworth"],
+["Vitron TVs","TVs","Vitron"],
+["Vision Plus TVs","TVs","Vision Plus"],
+["Toshiba TVs","TVs","Toshiba"],
+["All sizes LED TVs","TVs","Various brands"],
+["QLED TVs","TVs","Various brands"],
+["OLED TVs","TVs","Various brands"],
+["4K & 8K TVs","TVs","Various brands"],
+
+["Sony Soundbars","Soundbars & Home Theatre","Sony"],
+["LG Soundbars","Soundbars & Home Theatre","LG"],
+["TCL Soundbars","Soundbars & Home Theatre","TCL"],
+["Hisense Soundbars","Soundbars & Home Theatre","Hisense"],
+["Samsung Soundbars","Soundbars & Home Theatre","Samsung"],
+["Home Theatre Systems","Soundbars & Home Theatre","Various brands"],
+["Subwoofers & Speakers","Soundbars & Home Theatre","Various brands"],
+
+["Single Door Fridges","Fridges & Freezers","Various brands"],
+["Double Door Fridges","Fridges & Freezers","Various brands"],
+["Side By Side Fridges","Fridges & Freezers","Various brands"],
+["French Door Refrigerators","Fridges & Freezers","Various brands"],
+["Chest Freezers","Fridges & Freezers","Various brands"],
+["Upright Freezers","Fridges & Freezers","Various brands"],
+
+["Digital Microwaves","Microwaves","Various brands"],
+["Manual Microwaves","Microwaves","Various brands"],
+["Built-in Microwaves","Microwaves","Various brands"],
+
+["Electric Cookers","Cookers & Ovens","Various brands"],
+["Gas Cookers","Cookers & Ovens","Various brands"],
+["Gas & Electric Cookers","Cookers & Ovens","Various brands"],
+["Table Top Cookers","Cookers & Ovens","Various brands"],
+["Built-in Ovens","Cookers & Ovens","Various brands"],
+["Electric Ovens","Cookers & Ovens","Various brands"],
+["Pressure Cookers","Cookers & Ovens","Various brands"],
+
+["Hot & Cold Water Dispensers","Water Dispensers","Various brands"],
+["Bottom Loading Dispensers","Water Dispensers","Various brands"],
+["Tabletop Dispensers","Water Dispensers","Various brands"],
+
+["Front Load Washing Machines","Washing Machines","Various brands"],
+["Top Load Washing Machines","Washing Machines","Various brands"],
+["Twin Tub Washing Machines","Washing Machines","Various brands"],
+["Automatic Washing Machines","Washing Machines","Various brands"],
+["Clothes Dryers","Washing Machines","Various brands"],
+
+["Samsung Smartphones","Phones","Samsung"],
+["Apple iPhones","Phones","Apple"],
+["Tecno Smartphones","Phones","Tecno"],
+["Infinix Smartphones","Phones","Infinix"],
+["Itel Smartphones","Phones","Itel"],
+["Xiaomi Redmi Phones","Phones","Xiaomi"],
+["Oppo Smartphones","Phones","Oppo"],
+["Vivo Smartphones","Phones","Vivo"],
+["Nokia Phones","Phones","Nokia"],
+["Google Pixel Phones","Phones","Google"],
+["OnePlus Phones","Phones","OnePlus"],
+
+["HP Laptops","Laptops & Tablets","HP"],
+["Dell Laptops","Laptops & Tablets","Dell"],
+["Lenovo Laptops","Laptops & Tablets","Lenovo"],
+["Apple MacBooks","Laptops & Tablets","Apple"],
+["Asus Laptops","Laptops & Tablets","Asus"],
+["Acer Laptops","Laptops & Tablets","Acer"],
+["Samsung Tablets","Laptops & Tablets","Samsung"],
+["Apple iPads","Laptops & Tablets","Apple"],
+
+["Air Fryers","Kitchen Appliances","Various brands"],
+["Blenders","Kitchen Appliances","Various brands"],
+["Electric Kettles","Kitchen Appliances","Various brands"],
+["Toasters","Kitchen Appliances","Various brands"],
+["Rice Cookers","Kitchen Appliances","Various brands"],
+["Coffee Makers","Kitchen Appliances","Various brands"],
+["Food Processors","Kitchen Appliances","Various brands"],
+["Sandwich Makers","Kitchen Appliances","Various brands"],
+["Electric Grills","Kitchen Appliances","Various brands"],
+
+["Standing Fans","Fans & Air Conditioners","Various brands"],
+["Wall Fans","Fans & Air Conditioners","Various brands"],
+["Ceiling Fans","Fans & Air Conditioners","Various brands"],
+["Portable Air Conditioners","Fans & Air Conditioners","Various brands"],
+["Split Air Conditioners","Fans & Air Conditioners","Various brands"],
+
+["Vacuum Cleaners","Other Appliances","Various brands"],
+["Electric Irons","Other Appliances","Various brands"],
+["Steam Irons","Other Appliances","Various brands"],
+["Water Heaters","Other Appliances","Various brands"],
+["Electric Shower Heaters","Other Appliances","Various brands"],
+["Generators","Other Appliances","Various brands"],
+["Power Backup Systems","Other Appliances","Various brands"],
+["Extension Cables","Other Appliances","Various brands"],
+["Home Security Cameras","Other Appliances","Various brands"],
+["Smartwatches","Other Appliances","Various brands"],
+["Headphones","Other Appliances","Various brands"],
+["Gaming Consoles","Other Appliances","Various brands"]
+];
+
+let selectedCategory = "All Products";
+
+function makeCategories(){
+const container=document.getElementById("categories");
+container.innerHTML="";
+categories.forEach(cat=>{
+const button=document.createElement("button");
+button.textContent=cat;
+if(cat===selectedCategory)button.className="active";
+button.onclick=()=>{
+selectedCategory=cat;
+makeCategories();
+renderProducts();
+};
+container.appendChild(button);
+});
 }
-displayProducts();
+
+function renderProducts(){
+const container=document.getElementById("products");
+const search=document.getElementById("search").value.toLowerCase();
+container.innerHTML="";
+
+const filtered=products.filter(p=>{
+return (selectedCategory==="All Products"||p[1]===selectedCategory)
+&&p.join(" ").toLowerCase().includes(search);
+});
+
+if(filtered.length===0){
+container.innerHTML="<p>No products found. Try another search.</p>";
+return;
+}
+
+filtered.forEach(p=>{
+const message=
+"Hello PLUG WENU! I am interested in: "+p[0]+
+". Brand: "+p[2]+
+". Category: "+p[1]+
+". Please confirm availability, condition, price and delivery. Kindly send M-Pesa payment instructions privately.";
+
+const card=document.createElement("div");
+card.className="card";
+
+const img=document.createElement("img");
+img.src="https://placehold.co/500x350/f0f2f5/172033?text="+encodeURIComponent(p[0]);
+img.alt=p[0];
+img.loading="lazy";
+
+const details=document.createElement("div");
+details.className="details";
+
+details.innerHTML=
+"<span class='tag'>New & Second-hand</span>"+
+"<h3>"+p[0]+"</h3>"+
+"<p>Brand: "+p[2]+"</p>"+
+"<p>Category: "+p[1]+"</p>"+
+"<p class='price'>Contact for price</p>";
+
+const link=document.createElement("a");
+link.className="order";
+link.textContent="ORDER VIA WHATSAPP";
+link.href="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);
+link.target="_blank";
+link.rel="noopener";
+
+details.appendChild(link);
+card.appendChild(img);
+card.appendChild(details);
+container.appendChild(card);
+});
+}
+
+makeCategories();
+renderProducts();
+
 </script>
 </body>
 </html>
