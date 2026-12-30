@@ -3,167 +3,171 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PLUG WENU | Kenya's Smart Marketplace</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLUG WENU | Kenya's Online Marketplace</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f4f5f7;color:#17202a;font-family:Arial,sans-serif}
-header{background:#101820;color:white;text-align:center;padding:20px}
-header h1{color:#ffbd35;margin:5px;font-size:30px}
-nav{background:#202b36;padding:13px;text-align:center}
-nav a{color:white;text-decoration:none;margin:10px;font-size:13px}
-.hero{background:#172b40;color:white;text-align:center;padding:35px 15px}
-.hero h2{font-size:27px}
-.search{width:95%;max-width:550px;padding:14px;border:0;border-radius:7px}
-.categories{display:flex;gap:8px;overflow-x:auto;padding:14px}
-.categories button{white-space:nowrap;background:#172b40;color:white;border:0;padding:12px;border-radius:6px}
-.container{padding:15px}
-.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.product{background:white;padding:10px;border-radius:9px;box-shadow:0 2px 7px #ddd}
-.product img{width:100%;height:145px;object-fit:contain;cursor:pointer;background:#fafafa}
-.product h3{font-size:14px}
-.price{font-weight:bold;color:#078344;font-size:17px}
-.small{font-size:12px;color:#666}
-button{cursor:pointer}
-.product button,.buy{background:#087b43;color:white;border:0;padding:11px;border-radius:5px;width:100%;margin-top:7px}
-.details{display:none;background:white;border-radius:10px;padding:17px;margin-top:20px}
-.details img{width:100%;height:230px;object-fit:contain}
-footer{background:#101820;color:white;text-align:center;padding:25px;margin-top:30px}
-footer a{color:#ffbd35}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f6fa;color:#172033}
+header{background:#101d36;color:white;padding:20px;text-align:center}
+header h1{margin:0;color:#f6b900;font-size:30px}
+header p{margin:7px}
+nav{background:#172b4d;padding:12px;text-align:center}
+nav a{color:white;text-decoration:none;margin:10px;font-weight:bold}
+.hero{background:#142746;color:white;padding:35px 18px;text-align:center}
+.hero h2{font-size:28px}
+.hero span{color:#ffc400}
+.search{padding:15px;max-width:700px;margin:auto}
+input,select{padding:13px;border:1px solid #ddd;border-radius:7px;width:100%;margin:5px 0}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.section{padding:18px}
+.section h2{border-left:5px solid #e9ae00;padding-left:10px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px}
+.card{background:white;border-radius:10px;overflow:hidden;box-shadow:0 2px 9px #ddd;cursor:pointer}
+.card img{width:100%;height:160px;object-fit:contain;background:#fff}
+.info{padding:12px}
+.info h3{font-size:15px;margin:5px 0}
+.price{color:#087b42;font-weight:bold;font-size:18px}
+.old{color:#888;text-decoration:line-through;font-size:12px}
+.tag{font-size:11px;background:#e9f5ed;padding:5px;border-radius:4px}
+button{border:0;background:#f1b900;padding:11px;border-radius:6px;font-weight:bold;cursor:pointer;margin-top:8px}
+.detail{display:none;background:white;padding:20px;margin:15px;border-radius:10px}
+.detail img{width:100%;max-height:300px;object-fit:contain}
+.detail button{margin-right:5px}
+footer{background:#101d36;color:white;text-align:center;padding:25px}
+.whatsapp{background:#128c4a;color:white}
 </style>
 </head>
 <body>
 
 <header>
 <h1>PLUG WENU</h1>
-<p>Your Trusted Electronics & Home Appliances Marketplace</p>
-<p>100% BRAND NEW PRODUCTS | NAIROBI, KENYA</p>
+<p>Kenya's Trusted Online Marketplace</p>
+<p>Electronics • Home Appliances • Smart Living</p>
 </header>
 
 <nav>
-<a href="#">Home</a>
-<a href="#shop">Shop</a>
+<a href="#" onclick="showHome()">Home</a>
+<a href="#products">Shop</a>
 <a href="#contact">Contact</a>
 </nav>
 
-<section class="hero">
-<h2>Shop Smart. Save More.</h2>
-<p>Discover genuine brand-new electronics and appliances.</p>
-<input class="search" id="search" placeholder="Search Samsung, Hisense, iPhone..." oninput="render()">
-</section>
-
-<div class="categories">
-<button onclick="filter('All')">All</button>
-<button onclick="filter('Phones')">Phones</button>
-<button onclick="filter('TVs')">TVs</button>
-<button onclick="filter('Soundbars')">Soundbars</button>
-<button onclick="filter('Fridges')">Fridges</button>
-<button onclick="filter('Kitchen')">Kitchen</button>
-<button onclick="filter('Other')">Other</button>
+<div class="hero">
+<h2>WELCOME TO <span>PLUG WENU</span></h2>
+<p>Great products. Competitive prices. Delivered to your doorstep.</p>
+<p>Serving customers across Nairobi and Kenya.</p>
 </div>
 
-<main class="container" id="shop">
-<h2>Our Products</h2>
-<p class="small">Tap a product to view details and specifications.</p>
-<div class="products" id="products"></div>
-<div class="details" id="details"></div>
-</main>
+<div class="search">
+<input id="search" placeholder="Search phones, TVs, Hisense, Samsung..." oninput="render()">
+<div class="filters">
+<select id="category" onchange="render()">
+<option value="">All categories</option>
+<option>Smartphones</option>
+<option>Televisions</option>
+<option>Soundbars</option>
+<option>Fridges</option>
+<option>Microwaves</option>
+<option>Cookers</option>
+<option>Water Dispensers</option>
+<option>Laptops</option>
+<option>Accessories</option>
+<option>Other Appliances</option>
+</select>
+<select id="condition" onchange="render()">
+<option value="">All conditions</option>
+<option>Brand New</option>
+<option>Second Hand</option>
+</select>
+</div>
+</div>
+
+<section class="section" id="products">
+<h2>Shop Our Products</h2>
+<div class="products" id="productsList"></div>
+</section>
+
+<div class="detail" id="detail">
+<button onclick="showHome()">← Back to products</button>
+<div id="detailContent"></div>
+</div>
 
 <footer id="contact">
 <h2>PLUG WENU</h2>
-<p>Quality products. Better prices.</p>
-<p>Delivery arranged across Nairobi.</p>
+<p>Shop smart. Save more.</p>
 <p>M-Pesa payment before delivery.</p>
-<p>WhatsApp: 254700000000</p>
-<a href="https://wa.me/254700000000">Chat with us</a>
-<p>© 2026 PLUG WENU</p>
+<p>Delivery arranged by PLUG WENU.</p>
+<p>WhatsApp: <span id="phoneDisplay">254700000000</span></p>
 </footer>
 
 <script>
 const WHATSAPP="254700000000";
 
 const products=[
-{name:"Samsung Galaxy A06",brand:"Samsung",category:"Phones",price:12500,specs:"Samsung Galaxy A06. Confirm RAM, storage, camera, battery and warranty with seller.",image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"},
-{name:"Samsung Galaxy A16",brand:"Samsung",category:"Phones",price:18500,specs:"Galaxy A16 smartphone. Confirm screen, storage, RAM, camera and warranty.",image:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600"},
-{name:"Samsung Galaxy A26",brand:"Samsung",category:"Phones",price:28000,specs:"Galaxy A26. Confirm display, processor, RAM, storage and battery.",image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"},
-{name:"Samsung Galaxy A36",brand:"Samsung",category:"Phones",price:35000,specs:"Galaxy A36. Confirm memory, display, cameras and warranty.",image:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600"},
-{name:"iPhone 13",brand:"Apple",category:"Phones",price:65000,specs:"Apple iPhone 13. Confirm storage, battery health, warranty and sealed-box status.",image:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600"},
-{name:"iPhone 14",brand:"Apple",category:"Phones",price:78000,specs:"Apple iPhone 14. Confirm storage, battery, model and warranty.",image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"},
-{name:"iPhone 15",brand:"Apple",category:"Phones",price:95000,specs:"Apple iPhone 15. Confirm storage, USB-C, warranty and model.",image:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600"},
-{name:"Tecno Spark 30",brand:"Tecno",category:"Phones",price:18000,specs:"Tecno Spark 30. Confirm RAM, storage, display, camera and battery.",image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"},
-{name:"Tecno Camon 30",brand:"Tecno",category:"Phones",price:25000,specs:"Tecno Camon 30. Confirm camera, RAM, storage and warranty.",image:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600"},
-{name:"Tecno Pova 6",brand:"Tecno",category:"Phones",price:24000,specs:"Tecno Pova 6. Confirm battery, display, memory and warranty.",image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"},
-{name:"Infinix Hot 50",brand:"Infinix",category:"Phones",price:16500,specs:"Infinix Hot 50. Confirm RAM, storage, camera and battery.",image:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600"},
-{name:"Infinix Note 40",brand:"Infinix",category:"Phones",price:23000,specs:"Infinix Note 40. Confirm display, memory, charging and camera.",image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"},
-{name:"Infinix GT 20 Pro",brand:"Infinix",category:"Phones",price:38000,specs:"Infinix GT 20 Pro. Confirm processor, gaming display, RAM and storage.",image:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600"},
-{name:"Redmi Note 13",brand:"Xiaomi",category:"Phones",price:22000,specs:"Redmi Note 13. Confirm display, RAM, storage and camera.",image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"},
-{name:"Redmi Note 14",brand:"Xiaomi",category:"Phones",price:26000,specs:"Redmi Note 14. Confirm memory, camera, battery and warranty.",image:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600"},
-{name:"Oppo A60",brand:"Oppo",category:"Phones",price:21000,specs:"Oppo A60. Confirm storage, RAM, camera and battery.",image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"},
-{name:"Vivo Y28",brand:"Vivo",category:"Phones",price:20000,specs:"Vivo Y28. Confirm screen, battery, storage and camera.",image:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600"},
-{name:"Hisense Smart TV",brand:"Hisense",category:"TVs",price:28000,specs:"Hisense Smart TV. Confirm screen size, resolution, operating system and warranty.",image:"https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=600"},
-{name:"TCL Smart TV",brand:"TCL",category:"TVs",price:32000,specs:"TCL Smart TV. Confirm model, screen size, resolution and smart features.",image:"https://images.unsplash.com/photo-1593784991095-a205069470b6?w=600"},
-{name:"LG Smart TV",brand:"LG",category:"TVs",price:38000,specs:"LG Smart TV. Confirm model, display and warranty.",image:"https://images.unsplash.com/photo-1567690187548-f07b1d7bf5a9?w=600"},
-{name:"Sony Bravia TV",brand:"Sony",category:"TVs",price:55000,specs:"Sony Bravia. Confirm exact model, screen size and resolution.",image:"https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=600"},
-{name:"Hisense Soundbar",brand:"Hisense",category:"Soundbars",price:15000,specs:"Confirm model, audio channels, subwoofer and connectivity.",image:"https://images.unsplash.com/photo-1545454675-3531b543be5d?w=600"},
-{name:"JBL Soundbar",brand:"JBL",category:"Soundbars",price:22000,specs:"Confirm model, wattage, channels and connectivity.",image:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600"},
-{name:"LG Refrigerator",brand:"LG",category:"Fridges",price:65000,specs:"Confirm capacity, cooling technology, dimensions and warranty.",image:"https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=600"},
-{name:"Hisense Fridge",brand:"Hisense",category:"Fridges",price:48000,specs:"Confirm capacity, dimensions, energy rating and warranty.",image:"https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=600"},
-{name:"Hisense Microwave",brand:"Hisense",category:"Kitchen",price:9500,specs:"Confirm capacity, wattage and functions.",image:"https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=600"},
-{name:"Electric Cooker",brand:"Generic",category:"Kitchen",price:18000,specs:"Confirm burners, oven capacity and power requirements.",image:"https://images.unsplash.com/photo-1556911220-bff31c812dba?w=600"},
-{name:"HP Laptop",brand:"HP",category:"Other",price:42000,specs:"Confirm processor, RAM, SSD, screen and warranty.",image:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600"},
-{name:"Water Dispenser",brand:"Generic",category:"Other",price:8500,specs:"Confirm hot and cold functions, capacity and warranty.",image:"https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=600"}
+{name:"Hisense 55 Inch Smart TV",brand:"Hisense",category:"Televisions",price:45000,condition:"Brand New",image:"https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=700",specs:"55-inch display, Smart TV, HDMI, USB. Confirm exact model specifications before purchase."},
+{name:"Samsung 50 Inch Smart TV",brand:"Samsung",category:"Televisions",price:52000,condition:"Brand New",image:"https://images.unsplash.com/photo-1593784991095-a205069470b6?w=700",specs:"50-inch Smart TV. Confirm resolution, operating system and connectivity by model."},
+{name:"TCL Soundbar",brand:"TCL",category:"Soundbars",price:14500,condition:"Brand New",image:"https://images.unsplash.com/photo-1545454675-3531b543be5d?w=700",specs:"Soundbar. Confirm model, output power and connectivity."},
+{name:"Hisense Soundbar",brand:"Hisense",category:"Soundbars",price:16500,condition:"Brand New",image:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=700",specs:"Soundbar. Confirm model-specific audio features and connectivity."},
+{name:"Double Door Refrigerator",brand:"Hisense",category:"Fridges",price:48000,condition:"Brand New",image:"https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=700",specs:"Double door refrigerator. Confirm capacity and energy rating."},
+{name:"Digital Microwave",brand:"Ramtons",category:"Microwaves",price:10500,condition:"Brand New",image:"https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=700",specs:"Microwave oven. Confirm capacity and power rating."},
+{name:"Smartphone",brand:"Samsung",category:"Smartphones",price:18500,condition:"Brand New",image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=700",specs:"Smartphone. Confirm exact model, storage, RAM and network compatibility."},
+{name:"Laptop Computer",brand:"HP",category:"Laptops",price:38000,condition:"Brand New",image:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=700",specs:"Laptop. Confirm processor, RAM, storage and operating system."},
+{name:"Water Dispenser",brand:"Ramtons",category:"Water Dispensers",price:12500,condition:"Brand New",image:"https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=700",specs:"Water dispenser. Confirm hot and cold functions and model."},
+{name:"Electric Cooker",brand:"Ramtons",category:"Cookers",price:17500,condition:"Brand New",image:"https://images.unsplash.com/photo-1556911220-bff31c812dba?w=700",specs:"Electric cooker. Confirm size, burners and power requirements."}
 ];
 
-let active="All";
+function money(n){return "KSh "+Number(n).toLocaleString("en-KE")}
 
 function render(){
- const term=document.getElementById("search").value.toLowerCase();
- const list=products.filter(p=>
- (active==="All"||p.category===active)&&
- (p.name+" "+p.brand+" "+p.category).toLowerCase().includes(term));
- document.getElementById("products").innerHTML=list.map(p=>`
- <div class="product">
- <img src="${p.image}" alt="${p.name}" onclick="showDetails('${p.name}')">
- <h3>${p.name}</h3>
- <div class="price">KSh ${p.price.toLocaleString("en-KE")}</div>
- <p class="small">Brand New</p>
- <button onclick="showDetails('${p.name}')">View Specifications</button>
- </div>`).join("")||"<p>No products found.</p>";
+let q=document.getElementById("search").value.toLowerCase();
+let c=document.getElementById("category").value;
+let condition=document.getElementById("condition").value;
+let filtered=products.filter(p=>
+(p.name+" "+p.brand+" "+p.category).toLowerCase().includes(q)&&
+(!c||p.category===c)&&(!condition||p.condition===condition)
+);
+document.getElementById("productsList").innerHTML=filtered.map(p=>`
+<div class="card" onclick="openProduct(${products.indexOf(p)})">
+<img src="${p.image}" alt="${p.name}" loading="lazy">
+<div class="info">
+<span class="tag">${p.condition}</span>
+<h3>${p.name}</h3>
+<p>${p.brand}</p>
+<p class="price">${money(p.price)}</p>
+<button>View product</button>
+</div></div>`).join("")||"<p>No matching products found.</p>";
 }
 
-function filter(category){
- active=category;
- render();
- document.getElementById("shop").scrollIntoView();
+function openProduct(i){
+let p=products[i];
+document.getElementById("products").style.display="none";
+document.querySelector(".search").style.display="none";
+document.getElementById("detail").style.display="block";
+document.getElementById("detailContent").innerHTML=`
+<h2>${p.name}</h2>
+<img src="${p.image}" alt="${p.name}">
+<h3>${money(p.price)}</h3>
+<p>Brand: ${p.brand}</p>
+<p>Category: ${p.category}</p>
+<p>Condition: ${p.condition}</p>
+<h3>Product specifications</h3>
+<p>${p.specs}</p>
+<p>Ask us for availability, exact model and delivery details.</p>
+<button class="whatsapp" onclick="order(${i})">Order via WhatsApp</button>
+<button onclick="order(${i})">Enquire now</button>`;
+window.scrollTo(0,0);
 }
 
-function showDetails(name){
- const p=products.find(x=>x.name===name);
- const box=document.getElementById("details");
- box.style.display="block";
- box.innerHTML=`
- <h2>${p.name}</h2>
- <img src="${p.image}" alt="${p.name}">
- <h3 class="price">KSh ${p.price.toLocaleString("en-KE")}</h3>
- <p><b>Brand:</b> ${p.brand}</p>
- <p><b>Condition:</b> Brand New</p>
- <p><b>Specifications:</b></p>
- <p>${p.specs}</p>
- <p class="small">Please confirm stock, exact model, specifications and final price before payment.</p>
- <button class="buy" onclick="order('${p.name}')">ORDER ON WHATSAPP</button>
- <button class="buy" onclick="closeDetails()">Close</button>`;
- box.scrollIntoView({behavior:"smooth"});
+function order(i){
+let p=products[i];
+let message="Hello PLUG WENU, I want to order "+p.name+" listed at "+money(p.price)+". Please confirm availability and M-Pesa payment details.";
+window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(message),"_blank");
 }
 
-function closeDetails(){
- document.getElementById("details").style.display="none";
-}
-
-function order(name){
- const p=products.find(x=>x.name===name);
- const msg="Hello PLUG WENU. I want to order "+p.name+
- ". Please confirm availability, exact model, specifications and delivery.";
- window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg),"_blank");
+function showHome(){
+document.getElementById("detail").style.display="none";
+document.getElementById("products").style.display="block";
+document.querySelector(".search").style.display="block";
+window.scrollTo(0,0);
 }
 
 render();
