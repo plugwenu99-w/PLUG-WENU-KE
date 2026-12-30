@@ -4,46 +4,58 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PLUG WENU | Smart Shopping Kenya</title>
+<title>PLUG WENU - Kenya Online Marketplace</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f4f5f7;color:#171717}
-header{background:#101820;color:white;padding:22px 14px;text-align:center}
-header h1{margin:0;color:#ffd700;font-size:30px}
-header p{margin:7px 0}
-nav{background:#182b3a;padding:12px;text-align:center}
-nav a{color:white;text-decoration:none;margin:8px;font-weight:bold}
-.search{padding:15px;text-align:center}
-input,select{padding:12px;width:90%;max-width:450px;border:1px solid #ccc;border-radius:8px;margin:5px}
-h2{text-align:center}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;padding:12px}
-.card{background:white;border-radius:12px;padding:12px;box-shadow:0 2px 8px #ddd}
-.card img{width:100%;height:145px;object-fit:contain;background:#fff}
+body{margin:0;background:#f4f5f7;color:#17202a;font-family:Arial,sans-serif}
+header{background:#101820;color:white;text-align:center;padding:25px 12px}
+header h1{color:#ffd700;font-size:32px;margin:0}
+header p{margin:8px}
+nav{background:#203448;padding:14px;text-align:center}
+nav a{color:white;text-decoration:none;margin:10px;font-weight:bold}
+.hero{text-align:center;padding:30px 12px;background:#e8edf2}
+.hero h2{font-size:25px}
+.search{text-align:center;padding:15px}
+input,select{padding:12px;border:1px solid #bbb;border-radius:7px;width:95%;max-width:450px;margin:5px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px;padding:12px}
+.card{background:white;padding:12px;border-radius:12px;box-shadow:0 2px 8px #ddd}
+.card img{width:100%;height:155px;object-fit:contain;cursor:pointer;background:#fafafa}
 .card h3{font-size:15px}
-.price{color:#087b39;font-weight:bold;font-size:18px}
-.old{text-decoration:line-through;color:#888;font-size:13px}
-button{border:0;padding:11px;border-radius:7px;background:#087b39;color:white;font-weight:bold;cursor:pointer;margin:4px 0}
-.details{background:#182b3a}
+.price{font-size:19px;font-weight:bold;color:#087b39}
+.old{font-size:12px;color:#888;text-decoration:line-through}
+button{border:0;border-radius:7px;padding:11px;margin:4px 0;width:100%;background:#087b39;color:white;font-weight:bold;cursor:pointer}
+.details-btn{background:#203448}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:1000;overflow:auto;padding:12px}
+.modal-content{background:white;max-width:520px;margin:25px auto;padding:18px;border-radius:12px}
+.modal-content img{width:100%;height:250px;object-fit:contain}
+.close{background:#b00020}
 footer{background:#101820;color:white;text-align:center;padding:25px;margin-top:25px}
+.small{font-size:12px;color:#666}
 </style>
 </head>
 <body>
 
 <header>
 <h1>PLUG WENU</h1>
-<p>Kenya's Smart Shopping Marketplace</p>
-<p>Brand New & Second Hand Products</p>
+<p>Smart Shopping. Better Prices.</p>
+<p>Brand New & Second Hand Electronics and Home Appliances</p>
 </header>
 
 <nav>
-<a href="#">Home</a>
+<a href="#home">Home</a>
 <a href="#products">Products</a>
 <a href="#contact">Contact</a>
 </nav>
 
+<section class="hero" id="home">
+<h2>Welcome to PLUG WENU</h2>
+<p>Find quality electronics and household products at competitive prices.</p>
+<p>Shopping across Nairobi, Kenya.</p>
+</section>
+
 <div class="search">
-<input id="search" placeholder="Search phones, TVs, Hisense, LG..." oninput="displayProducts()">
-<br>
+<input id="search" placeholder="Search products or brands..." oninput="displayProducts()">
+
 <select id="category" onchange="displayProducts()">
 <option value="">All Categories</option>
 <option>Phones</option>
@@ -54,8 +66,12 @@ footer{background:#101820;color:white;text-align:center;padding:25px;margin-top:
 <option>Cookers</option>
 <option>Water Dispensers</option>
 <option>Laptops</option>
+<option>Headphones</option>
 <option>Accessories</option>
+<option>Smartwatches</option>
+<option>Gaming</option>
 </select>
+
 <select id="brand" onchange="displayProducts()">
 <option value="">All Brands</option>
 <option>Samsung</option>
@@ -69,75 +85,200 @@ footer{background:#101820;color:white;text-align:center;padding:25px;margin-top:
 </select>
 </div>
 
-<h2>Our Products</h2>
-<div class="products" id="products"></div>
+<h2 id="products" style="text-align:center">Explore Our Products</h2>
+<p style="text-align:center">Tap any product photo to see its details.</p>
 
-<div id="contact" style="text-align:center;padding:20px">
-<h2>PLUG WENU</h2>
-<p>Order through WhatsApp. Delivery arranged across Nairobi.</p>
+<div class="products" id="productList"></div>
+
+<div id="productModal" class="modal">
+<div class="modal-content">
+<button class="close" onclick="closeProduct()">CLOSE ✕</button>
+<div id="modalDetails"></div>
+</div>
 </div>
 
+<section id="contact" style="text-align:center;padding:20px">
+<h2>Order with PLUG WENU</h2>
+<p>Contact us through WhatsApp to confirm availability.</p>
+<p>Payment: M-Pesa before delivery.</p>
+<p>Delivery arranged by PLUG WENU.</p>
+</section>
+
 <footer>
-<h3>PLUG WENU</h3>
+<h2 style="color:#ffd700">PLUG WENU</h2>
 <p>Smart Shopping. Better Prices.</p>
+<p>Kenya</p>
 <p>© 2026 PLUG WENU</p>
 </footer>
 
 <script>
 const WHATSAPP = "254700000000";
 
+// Sample catalogue. Replace prices and details
+// with verified supplier information before publishing.
+
 const products = [
-{name:"Samsung Galaxy Smartphone",brand:"Samsung",category:"Phones",source:25000,condition:"Brand New",image:"",specs:"Samsung smartphone. Contact us for exact model and specifications."},
-{name:"iPhone Smartphone",brand:"Apple",category:"Phones",source:45000,condition:"Brand New",image:"",specs:"Apple iPhone. Confirm exact model, storage and condition."},
-{name:"Hisense Smart TV",brand:"Hisense",category:"Televisions",source:35000,condition:"Brand New",image:"",specs:"Hisense Smart TV. Confirm screen size and resolution."},
-{name:"TCL Smart TV",brand:"TCL",category:"Televisions",source:30000,condition:"Brand New",image:"",specs:"TCL Smart TV. Confirm model and screen size."},
-{name:"LG Soundbar",brand:"LG",category:"Soundbars",source:18000,condition:"Brand New",image:"",specs:"LG soundbar. Confirm model and audio features."},
-{name:"Sony Soundbar",brand:"Sony",category:"Soundbars",source:22000,condition:"Brand New",image:"",specs:"Sony soundbar. Confirm model and connectivity."},
-{name:"Hisense Refrigerator",brand:"Hisense",category:"Fridges",source:42000,condition:"Brand New",image:"",specs:"Hisense refrigerator. Confirm capacity and model."},
-{name:"HP Laptop",brand:"HP",category:"Laptops",source:55000,condition:"Brand New",image:"",specs:"HP laptop. Confirm processor, RAM and storage."}
+{
+id:1,name:"Samsung Galaxy Smartphone",
+brand:"Samsung",category:"Phones",
+source:25000,condition:"Brand New",
+image:"https://placehold.co/500x400?text=Samsung+Phone",
+specs:"Samsung smartphone. Confirm exact model, RAM, storage and warranty."
+},
+{
+id:2,name:"Apple iPhone",
+brand:"Apple",category:"Phones",
+source:45000,condition:"Brand New",
+image:"https://placehold.co/500x400?text=iPhone",
+specs:"Apple iPhone. Confirm model, storage, battery health and condition."
+},
+{
+id:3,name:"Hisense Smart Television",
+brand:"Hisense",category:"Televisions",
+source:35000,condition:"Brand New",
+image:"https://placehold.co/500x400?text=Hisense+TV",
+specs:"Hisense Smart TV. Confirm screen size, resolution and model."
+},
+{
+id:4,name:"TCL Smart Television",
+brand:"TCL",category:"Televisions",
+source:30000,condition:"Brand New",
+image:"https://placehold.co/500x400?text=TCL+TV",
+specs:"TCL Smart TV. Confirm screen size, resolution and model."
+},
+{
+id:5,name:"LG Soundbar",
+brand:"LG",category:"Soundbars",
+source:18000,condition:"Brand New",
+image:"https://placehold.co/500x400?text=LG+Soundbar",
+specs:"LG soundbar. Confirm model, connectivity and audio output."
+},
+{
+id:6,name:"Sony Soundbar",
+brand:"Sony",category:"Soundbars",
+source:22000,condition:"Brand New",
+image:"https://placehold.co/500x400?text=Sony+Soundbar",
+specs:"Sony soundbar. Confirm model, connectivity and audio features."
+},
+{
+id:7,name:"Hisense Refrigerator",
+brand:"Hisense",category:"Fridges",
+source:42000,condition:"Brand New",
+image:"https://placehold.co/500x400?text=Hisense+Fridge",
+specs:"Hisense refrigerator. Confirm capacity, model and energy rating."
+},
+{
+id:8,name:"LG Microwave",
+brand:"LG",category:"Microwaves",
+source:15000,condition:"Brand New",
+image:"https://placehold.co/500x400?text=LG+Microwave",
+specs:"LG microwave. Confirm capacity, power and model."
+},
+{
+id:9,name:"Hisense Cooker",
+brand:"Hisense",category:"Cookers",
+source:28000,condition:"Brand New",
+image:"https://placehold.co/500x400?text=Hisense+Cooker",
+specs:"Hisense cooker. Confirm number of burners, oven capacity and model."
+},
+{
+id:10,name:"HP Laptop",
+brand:"HP",category:"Laptops",
+source:55000,condition:"Brand New",
+image:"https://placehold.co/500x400?text=HP+Laptop",
+specs:"HP laptop. Confirm processor, RAM, storage and model."
+},
+{
+id:11,name:"Samsung Headphones",
+brand:"Samsung",category:"Headphones",
+source:6000,condition:"Brand New",
+image:"https://placehold.co/500x400?text=Headphones",
+specs:"Samsung headphones. Confirm model and connectivity."
+},
+{
+id:12,name:"Hisense Water Dispenser",
+brand:"Hisense",category:"Water Dispensers",
+source:12000,condition:"Brand New",
+image:"https://placehold.co/500x400?text=Water+Dispenser",
+specs:"Hisense water dispenser. Confirm hot and cold functions."
+}
 ];
 
-function sellingPrice(p){
+function price(p){
 return Math.max(0,p.source-500);
 }
 
-function displayProducts(){
-const q=document.getElementById("search").value.toLowerCase();
-const c=document.getElementById("category").value;
-const b=document.getElementById("brand").value;
+function money(n){
+return "KSh "+n.toLocaleString("en-KE");
+}
 
-const filtered=products.filter(p=>
-(p.name+" "+p.brand+" "+p.category).toLowerCase().includes(q)&&
-(!c||p.category===c)&&
-(!b||p.brand===b)
+function displayProducts(){
+const search=document.getElementById("search").value.toLowerCase();
+const category=document.getElementById("category").value;
+const brand=document.getElementById("brand").value;
+
+const results=products.filter(p=>
+(p.name+" "+p.brand+" "+p.category).toLowerCase().includes(search)&&
+(!category||p.category===category)&&
+(!brand||p.brand===brand)
 );
 
-document.getElementById("products").innerHTML=filtered.map(p=>{
-const price=sellingPrice(p);
-return `
+document.getElementById("productList").innerHTML=results.map(p=>`
 <div class="card">
-<img src="${p.image||'https://placehold.co/400x300?text=PLUG+WENU'}" alt="${p.name}">
+<img src="${p.image}" alt="${p.name}"
+onclick="showDetails(${p.id})">
 <h3>${p.name}</h3>
 <p>${p.brand} | ${p.condition}</p>
-<p class="old">Source: KSh ${p.source.toLocaleString()}</p>
-<p class="price">KSh ${price.toLocaleString()}</p>
-<button class="details" onclick="showDetails('${p.name.replace(/'/g,"\\'")}')">View Specifications</button>
-<button onclick="orderProduct('${p.name.replace(/'/g,"\\'")}',${price})">Order on WhatsApp</button>
-</div>`;
-}).join("")||"<p>No products found.</p>";
+<p class="old">Supplier reference: ${money(p.source)}</p>
+<p class="price">${money(price(p))}</p>
+<button class="details-btn" onclick="showDetails(${p.id})">
+VIEW PRODUCT DETAILS
+</button>
+<button onclick="orderProduct(${p.id})">
+ORDER ON WHATSAPP
+</button>
+</div>
+`).join("") || "<p>No products found. Try another search.</p>";
 }
 
-function showDetails(name){
-const p=products.find(x=>x.name===name);
-alert(p.name+"\nBrand: "+p.brand+"\nCategory: "+p.category+"\nCondition: "+p.condition+"\nPrice: KSh "+sellingPrice(p).toLocaleString()+"\n\n"+p.specs);
+function showDetails(id){
+const p=products.find(x=>x.id===id);
+if(!p)return;
+
+document.getElementById("modalDetails").innerHTML=`
+<img src="${p.image}" alt="${p.name}">
+<h2>${p.name}</h2>
+<h3>${p.brand}</h3>
+<p>Category: ${p.category}</p>
+<p>Condition: ${p.condition}</p>
+<p class="price">${money(price(p))}</p>
+<h3>Product Specifications</h3>
+<p>${p.specs}</p>
+<button onclick="orderProduct(${p.id})">
+ORDER THIS PRODUCT ON WHATSAPP
+</button>
+`;
+document.getElementById("productModal").style.display="block";
 }
 
-function orderProduct(name,price){
-const message="Hello PLUG WENU, I want to order "+name+" for KSh "+price.toLocaleString()+". Please confirm availability and M-Pesa payment details.";
-window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(message),"_blank");
+function closeProduct(){
+document.getElementById("productModal").style.display="none";
+}
+
+function orderProduct(id){
+const p=products.find(x=>x.id===id);
+if(!p)return;
+
+const message=`Hello PLUG WENU! I am interested in ${p.name}. Please confirm availability, condition, specifications and M-Pesa payment details. Price shown: ${money(price(p))}.`;
+
+window.open(
+"https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(message),
+"_blank"
+);
 }
 
 displayProducts();
 </script>
+
 </body>
 </html>
