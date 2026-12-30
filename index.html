@@ -140,10 +140,15 @@ document.getElementById("details").style.display="none";
 }
 
 function brand(b){
+function brand(b){
 selectedBrand=b;
 selectedCategory="All";
-document.getElementById("heading").textContent=b+" Products";
+document.getElementById("heading").textContent=
+b==="All"?"All Products":b+" Products";
 render();
+document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
+
 }
 
 function render(){
